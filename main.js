@@ -1,33 +1,267 @@
-// ===== Word Birds v3: Multi-Book + Ebbinghaus Curve Edition =====
+// ===== Word Birds v4: Multi-Language + Ebbinghaus Curve Edition =====
 
 // ══════════════════════════════════════════════════════════
-//  WORD BOOKS — dynamically select vocabulary
+//  UI LANGUAGE (中文 / English)
 // ══════════════════════════════════════════════════════════
-const WORD_BOOKS = {
-  xiaoxue:  { words: null, label: '小学词汇', varName: 'WORDS_XIAOXUE' },
-  chuzhong: { words: null, label: '初中词汇', varName: 'WORDS_CHUZHONG' },
-  gaozhong: { words: null, label: '高中词汇', varName: 'WORDS_GAOZHONG' },
-  kaoyan:   { words: null, label: '考研词汇', varName: 'WORDS_KAOYAN' },
-  ielts:    { words: null, label: '雅思词汇', varName: 'WORDS_IELTS' },
+const I18N = {
+  zh: {
+    'login.subtitle': '用小鸟砸猪的方式背单词，谁说学习不能好玩？',
+    'login.ebTitle': '基于艾宾浩斯遗忘曲线的科学记忆系统',
+    'login.ebDesc': '艾宾浩斯研究发现：新学内容在 20 分钟后遗忘 42%，1 小时后 56%，1 天后约 66%。本系统根据遗忘规律，在最佳复习时间点自动提醒你复习，用最少时间实现最强记忆！',
+    'pill.5m': '5分钟', 'pill.30m': '30分钟', 'pill.12h': '12小时', 'pill.1d': '1天',
+    'pill.3d': '3天', 'pill.7d': '7天', 'pill.forever': '永久记忆',
+    'feat.books': '多套词书', 'feat.langs': '英语 · 西班牙语', 'feat.audio': '单词发音',
+    'feat.curve': '遗忘曲线', 'feat.notebook': '错词本',
+    'login.placeholder': '给自己取个名字吧 ✏️',
+    'login.btn': '🚀 开始学习',
+    'login.footer': '系统为每位用户建立独立的记忆档案<br>答对升级 · 答错重来 · 到期提醒复习',
+
+    'book.title': '📚 选择词书',
+    'book.logout': '退出',
+    'book.hint': '点击词书进入学习',
+    'book.count': '{total} 词 · 已掌握 {mastered}',
+    'course.label': '我想学：',
+    'today.learned': '今日学习', 'today.correct': '答对', 'today.notebook': '错词本',
+    'entry.stats': '记忆曲线', 'entry.statsDesc': '查看遗忘曲线、复习进度、每日学习统计',
+    'entry.nb': '我的错词本', 'entry.nbDesc': '记录所有答错的词，按错误次数排序复习',
+
+    'stats.h2': '📊 记忆曲线', 'stats.week': '最近7天学习', 'stats.curve': '你的遗忘曲线',
+    'stats.curveNote': '理论曲线(灰) vs 你的实际记忆保留率(彩)', 'stats.schedule': '复习进度一览',
+    'stats.weekdays': ['周日','周一','周二','周三','周四','周五','周六'],
+    'stats.levels': ['🌱 新词 (未学习)', '📗 Lv1 (5分钟)', '📘 Lv2 (30分钟)',
+                     '📙 Lv3 (12小时)', '📕 Lv4 (1天)', '⭐ Lv5 (3天)', '👑 永久掌握'],
+
+    'nb.h2': '📝 错词本', 'nb.all': '全部错词', 'nb.current': '当前词书', 'nb.most': '错最多',
+    'nb.empty': '还没有错词，继续加油！', 'wrongN': '错{n}次',
+
+    'dict.title': '📖 词典', 'dict.back': '← 词书', 'dict.search': '搜索单词...',
+    'dict.fAll': '全部', 'dict.fChecked': '已选', 'dict.fWrong': '需复习', 'dict.fMastered': '已掌握',
+    'dict.fReview': '待复习', 'dict.selAll': '全选当页', 'dict.clear': '清空选择',
+    'dict.random': '随机选词', 'dict.picked': '✅ 已选 {n} 词', 'dict.start': '开始游戏',
+    'dict.dueBefore': '今日待复习:', 'dict.dueAfter': '词', 'dict.reviewBtn': '一键复习',
+    'dict.stats': '已选 {s} · 掌握 {m} · 共 {t}', 'dict.empty': '没有找到词语',
+    'dict.masteredDiv': '✅ 已掌握 ({n} 词)',
+    'alert.min3': '请至少选择 3 个词！', 'alert.reviewMin3': '待复习词少于3个，请稍后再来！',
+
+    'res.title': '📊 学习报告', 'res.summary': '本轮学习了 {n} 个词',
+    'res.allDone': '🎉 太棒了！全部 {n} 个词已学完！',
+    'res.total': '总词数', 'res.correct': '一次答对', 'res.wrong': '答错过',
+    'res.correctH': '✅ 一次答对', 'res.wrongH': '❌ 答错的词（详情）', 'res.allH': '📖 本次学习的所有词',
+    'res.back': '返回词典', 'res.again': '再玩一轮', 'res.none': '无', 'res.forever': '已永久掌握',
+    'res.detail': '错{w}次·对{c}次',
+
+    'lv.labels': ["🌱新","📗Lv1","📘Lv2","📙Lv3","📕Lv4","⭐Lv5","👑永久"],
+    'next.now': '🔔 现在复习', 'next.s': '{n}秒后', 'next.m': '{n}分钟后', 'next.h': '{n}小时后', 'next.d': '{n}天后',
+
+    'g.next': '⏭ 下一题', 'g.study': '📚 学习模式 ', 'g.end': '📊 结束学习',
+    'g.timeout': '⏰ 超时！', 'g.combo': '✅ ×{n} 连击', 'g.tipCorrect': '✅ +{add}  连击 ×{n}',
+    'g.tipWrong': '❌ 答错了！看正确答案...', 'g.answer': '✓ 正确答案：',
+    'g.mastered': '✅ 已掌握 {n} 词', 'g.masteredOf': '✅ 已掌握 {n}/{t} 词',
+    'g.levelLine': '第{lv}关  Q{q}/5  剩余:{r}词', 'g.reviewNow': '  ⚡立即复习:{n}词', 'g.reviewLater': '  🔁待复习:{n}词',
+    'g.tip': '拖鸟→发射，击中正确答案的猪！', 'g.preview': '📚 学习预览 2秒后开始...',
+    'g.birds': {RED:"🔴 红鸟",BLUE:"🔵 蓝鸟",BLACK:"⚫ 黑鸟",GREEN:"🟢 绿鸟",YELLOW:"🟡 黄鸟",ORANGE:"🟠 橙鸟",PURPLE:"🟣 紫鸟",PINK:"🩷 粉鸟",CYAN:"🩵 青鸟",TEAL:"💚 碧鸟"},
+
+    'book.xiaoxue': '小学词汇', 'book.chuzhong': '初中词汇', 'book.gaozhong': '高中词汇',
+    'book.kaoyan': '考研词汇', 'book.ielts': '雅思词汇',
+    'book.es1': '西语入门 1', 'book.es1.sub': '问候 · 数字 · 家人 · 时间',
+    'book.es2': '西语入门 2', 'book.es2.sub': '食物 · 家 · 地点 · 动物',
+    'book.es3': '动词与形容词', 'book.es3.sub': '常用动词 · 形容词 · 疑问词',
+    'book.hsk1': 'HSK 1 核心词', 'book.hsk1.sub': '最基础的 150 个汉语词',
+    'book.zhdaily': '日常汉语', 'book.zhdaily.sub': '颜色 · 家人 · 食物 · 出行',
+  },
+  en: {
+    'login.subtitle': "Learn vocabulary by slingshotting birds at pigs. Who says studying can't be fun?",
+    'login.ebTitle': 'A memory system built on the Ebbinghaus Forgetting Curve',
+    'login.ebDesc': 'Ebbinghaus found that people forget about 42% of new material after 20 minutes, 56% after 1 hour, and about 66% after 1 day. Word Birds reminds you to review each word at the best moment, so you remember more in less time.',
+    'pill.5m': '5 min', 'pill.30m': '30 min', 'pill.12h': '12 hours', 'pill.1d': '1 day',
+    'pill.3d': '3 days', 'pill.7d': '7 days', 'pill.forever': 'Long-term',
+    'feat.books': 'Word books', 'feat.langs': 'Spanish · Chinese', 'feat.audio': 'Pronunciation',
+    'feat.curve': 'Forgetting curve', 'feat.notebook': 'Mistake notebook',
+    'login.placeholder': 'Pick a nickname ✏️',
+    'login.btn': '🚀 Start Learning',
+    'login.footer': 'Every user gets their own memory profile<br>Right → level up · Wrong → start over · Reminders when reviews are due',
+
+    'book.title': '📚 Choose a Word Book',
+    'book.logout': 'Log out',
+    'book.hint': 'Click a book to start',
+    'book.count': '{total} words · {mastered} mastered',
+    'course.label': 'I want to learn:',
+    'today.learned': 'Learned today', 'today.correct': 'Correct', 'today.notebook': 'Mistakes',
+    'entry.stats': 'Memory Curve', 'entry.statsDesc': 'Forgetting curve, review progress and daily stats',
+    'entry.nb': 'Mistake Notebook', 'entry.nbDesc': 'Every word you got wrong, sorted for review',
+
+    'stats.h2': '📊 Memory Curve', 'stats.week': 'Last 7 days', 'stats.curve': 'Your forgetting curve',
+    'stats.curveNote': 'Theory (gray) vs. your actual retention (color)', 'stats.schedule': 'Review progress',
+    'stats.weekdays': ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    'stats.levels': ['🌱 New (not learned yet)', '📗 Lv1 (5 min)', '📘 Lv2 (30 min)',
+                     '📙 Lv3 (12 hours)', '📕 Lv4 (1 day)', '⭐ Lv5 (3 days)', '👑 Mastered'],
+
+    'nb.h2': '📝 Mistake Notebook', 'nb.all': 'All mistakes', 'nb.current': 'This book', 'nb.most': 'Most missed',
+    'nb.empty': 'No mistakes yet. Keep it up!', 'wrongN': 'Wrong ×{n}',
+
+    'dict.title': '📖 Word List', 'dict.back': '← Books', 'dict.search': 'Search words...',
+    'dict.fAll': 'All', 'dict.fChecked': 'Selected', 'dict.fWrong': 'Needs work', 'dict.fMastered': 'Mastered',
+    'dict.fReview': 'Due', 'dict.selAll': 'Select all', 'dict.clear': 'Clear',
+    'dict.random': 'Random pick', 'dict.picked': '✅ Picked {n}', 'dict.start': 'Start Game',
+    'dict.dueBefore': 'Due for review today:', 'dict.dueAfter': 'words', 'dict.reviewBtn': 'Review now',
+    'dict.stats': 'Selected {s} · Mastered {m} · Total {t}', 'dict.empty': 'No words found',
+    'dict.masteredDiv': '✅ Mastered ({n})',
+    'alert.min3': 'Please select at least 3 words!', 'alert.reviewMin3': 'Fewer than 3 words are due for review. Come back later!',
+
+    'res.title': '📊 Session Report', 'res.summary': 'You studied {n} words this round',
+    'res.allDone': '🎉 Amazing! You finished all {n} words!',
+    'res.total': 'Words', 'res.correct': 'First try', 'res.wrong': 'Missed',
+    'res.correctH': '✅ Right on the first try', 'res.wrongH': '❌ Missed words (details)', 'res.allH': '📖 All words this round',
+    'res.back': 'Back to list', 'res.again': 'Play Again', 'res.none': 'None', 'res.forever': 'Mastered',
+    'res.detail': '✗{w} · ✓{c}',
+
+    'lv.labels': ["🌱New","📗Lv1","📘Lv2","📙Lv3","📕Lv4","⭐Lv5","👑Done"],
+    'next.now': '🔔 Review now', 'next.s': 'in {n}s', 'next.m': 'in {n} min', 'next.h': 'in {n} h', 'next.d': 'in {n} days',
+
+    'g.next': '⏭ Next', 'g.study': '📚 Study Mode ', 'g.end': '📊 Finish',
+    'g.timeout': "⏰ TIME'S UP!", 'g.combo': '✅ ×{n} COMBO', 'g.tipCorrect': '✅ +{add}  Combo ×{n}',
+    'g.tipWrong': '❌ Wrong! Here is the answer...', 'g.answer': '✓ Answer: ',
+    'g.mastered': '✅ Mastered {n}', 'g.masteredOf': '✅ Mastered {n}/{t}',
+    'g.levelLine': 'Level {lv}  Q{q}/5  Left: {r}', 'g.reviewNow': '  ⚡Review now: {n}', 'g.reviewLater': '  🔁Review later: {n}',
+    'g.tip': 'Drag the bird and let go. Hit the pig with the right meaning!', 'g.preview': '📚 Preview: starting in 2 s...',
+    'g.birds': {RED:"🔴 Red Bird",BLUE:"🔵 Blue Bird",BLACK:"⚫ Black Bird",GREEN:"🟢 Green Bird",YELLOW:"🟡 Yellow Bird",ORANGE:"🟠 Orange Bird",PURPLE:"🟣 Purple Bird",PINK:"🩷 Pink Bird",CYAN:"🩵 Cyan Bird",TEAL:"💚 Teal Bird"},
+
+    'book.xiaoxue': 'Primary School', 'book.chuzhong': 'Middle School', 'book.gaozhong': 'High School',
+    'book.kaoyan': 'Grad Entrance Exam', 'book.ielts': 'IELTS',
+    'book.es1': 'Spanish Basics 1', 'book.es1.sub': 'Greetings · Numbers · Family · Time',
+    'book.es2': 'Spanish Basics 2', 'book.es2.sub': 'Food · Home · Places · Animals',
+    'book.es3': 'Verbs & Adjectives', 'book.es3.sub': 'Common verbs · Adjectives · Questions',
+    'book.hsk1': 'HSK 1 Core', 'book.hsk1.sub': 'The 150 most basic Chinese words',
+    'book.zhdaily': 'Everyday Chinese', 'book.zhdaily.sub': 'Colors · Family · Food · Travel',
+  }
 };
 
-// Initialize word books from window globals
-function initWordBooks() {
-  for (const key in WORD_BOOKS) {
-    const raw = window[WORD_BOOKS[key].varName] || [];
-    WORD_BOOKS[key].words = raw.slice().sort(
-      (a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase())
-    );
-  }
+function detectLang() {
+  try {
+    const saved = localStorage.getItem('wb_ui_lang');
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch(e) {}
+  const nav = (navigator.language || 'zh').toLowerCase();
+  return nav.startsWith('zh') ? 'zh' : 'en';
 }
-initWordBooks();
+let uiLang = detectLang();
 
+// t('key', {n: 3}) → translated text with {placeholders} filled in
+function t(key, vars) {
+  let s = (I18N[uiLang] || I18N.zh)[key];
+  if (s === undefined) s = I18N.zh[key];
+  if (s === undefined) return key;
+  if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? vars[k] : m);
+  return s;
+}
+
+// Fill every element marked with data-i18n / data-i18n-html / data-i18n-ph / data-i18n-title
+function applyStaticI18n() {
+  document.documentElement.lang = uiLang === 'zh' ? 'zh' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('active', b.dataset.lang === uiLang));
+}
+
+// ══════════════════════════════════════════════════════════
+//  COURSES — which language you speak → which language you learn
+// ══════════════════════════════════════════════════════════
+const BOOK_DEFS = {
+  xiaoxue:  { varName: 'WORDS_XIAOXUE',  theme: 'green',  emoji: '🌿' },
+  chuzhong: { varName: 'WORDS_CHUZHONG', theme: 'blue',   emoji: '📖' },
+  gaozhong: { varName: 'WORDS_GAOZHONG', theme: 'amber',  emoji: '🎓' },
+  kaoyan:   { varName: 'WORDS_KAOYAN',   theme: 'red',    emoji: '🏆' },
+  ielts:    { varName: 'WORDS_IELTS',    theme: 'purple', emoji: '🌍' },
+  es1:      { varName: 'WORDS_ES_1',     theme: 'green',  emoji: '👋' },
+  es2:      { varName: 'WORDS_ES_2',     theme: 'amber',  emoji: '🥘' },
+  es3:      { varName: 'WORDS_ES_3',     theme: 'red',    emoji: '🏃' },
+  hsk1:     { varName: 'WORDS_ZH_HSK1',  theme: 'red',    emoji: '🏮' },
+  zhdaily:  { varName: 'WORDS_ZH_DAILY', theme: 'blue',   emoji: '🥟' },
+};
+
+// native = the language you already speak (meanings are shown in it)
+// target = the language you are learning
+const COURSES = {
+  'zh-en': { native: 'zh', target: 'en', books: ['xiaoxue','chuzhong','gaozhong','kaoyan','ielts'], defaultBook: 'ielts',
+             name: '英语', sub: 'English' },
+  'zh-es': { native: 'zh', target: 'es', books: ['es1','es2','es3'], name: '西班牙语', sub: 'Español' },
+  'en-es': { native: 'en', target: 'es', books: ['es1','es2','es3'], name: 'Spanish', sub: 'Español' },
+  'en-zh': { native: 'en', target: 'zh', books: ['hsk1','zhdaily'],  name: 'Chinese', sub: '中文 · Mandarin' },
+};
+const COURSES_BY_UI = { zh: ['zh-en', 'zh-es'], en: ['en-es', 'en-zh'] };
+
+function stripAccents(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+// Sort / group key: Spanish ignores the article and accents, Chinese uses pinyin
+function sortKeyFor(target, w) {
+  if (target === 'es') return stripAccents(w.word.toLowerCase().replace(/^(el|la|los|las)\s+/, ''));
+  if (target === 'zh') return stripAccents((w.pinyin || '').toLowerCase()).replace(/[^a-z]/g, '');
+  return w.word.toLowerCase();
+}
+
+function buildCourseBooks(courseKey) {
+  const c = COURSES[courseKey];
+  const books = {};
+  c.books.forEach(bk => {
+    const def = BOOK_DEFS[bk];
+    const raw = window[def.varName] || [];
+    let words;
+    if (c.target === 'en') {
+      // Original English books: { word, meaning } — kept exactly as before
+      words = raw.slice().sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
+    } else {
+      words = raw.map(r => {
+        const o = { word: r.word, meaning: r[c.native] || '' };
+        if (r.pinyin) o.pinyin = r.pinyin;
+        o._sort = sortKeyFor(c.target, r);
+        o._search = stripAccents((r.word + (r.pinyin || '')).toLowerCase()).replace(/\s+/g, '');
+        return o;
+      }).sort((a, b) => a._sort.localeCompare(b._sort));
+    }
+    books[bk] = { words, varName: def.varName };
+  });
+  return books;
+}
+
+const COURSE_CACHE = {};
+let currentCourse = 'zh-en';
+let WORD_BOOKS = {};
+let WORD_INDEX = {};   // word → word object (used to find pinyin)
 let currentBook = 'ielts';
-let ALL_WORDS = WORD_BOOKS.ielts.words;
+let ALL_WORDS = [];
 
 function setCurrentBook(bookKey) {
   currentBook = bookKey;
   ALL_WORDS = WORD_BOOKS[bookKey].words;
+}
+
+function bookLabel(bk) { return t('book.' + bk); }
+
+function setCourse(courseKey) {
+  if (!COURSES[courseKey] || COURSES[courseKey].native !== uiLang) courseKey = COURSES_BY_UI[uiLang][0];
+  currentCourse = courseKey;
+  if (!COURSE_CACHE[courseKey]) COURSE_CACHE[courseKey] = buildCourseBooks(courseKey);
+  WORD_BOOKS = COURSE_CACHE[courseKey];
+  WORD_INDEX = {};
+  for (const bk in WORD_BOOKS) WORD_BOOKS[bk].words.forEach(w => { if (!WORD_INDEX[w.word]) WORD_INDEX[w.word] = w; });
+  const c = COURSES[courseKey];
+  setCurrentBook(c.defaultBook || c.books[0]);
+  try { localStorage.setItem('wb_course_' + uiLang, courseKey); } catch(e) {}
+  UserManager.onCourseChange();
+}
+
+function savedCourseFor(lang) {
+  try { return localStorage.getItem('wb_course_' + lang); } catch(e) { return null; }
+}
+
+// "你好" → "你好  nǐ hǎo" (only for Chinese words that have pinyin)
+function pinyinOf(word) { return WORD_INDEX[word]?.pinyin || ''; }
+function displayWord(word) { const py = pinyinOf(word); return py ? `${word}  ${py}` : word; }
+function wordHTML(word) {
+  const py = pinyinOf(word);
+  return py ? `${word}<span class="word-pinyin">${py}</span>` : word;
 }
 
 // ══════════════════════════════════════════════════════════
@@ -47,16 +281,16 @@ function formatNextReview(nextReview) {
   if (!nextReview) return "";
   const now = Date.now();
   const diff = nextReview - now;
-  if (diff <= 0) return "🔔 现在复习";
-  if (diff < 60000) return `${Math.ceil(diff/1000)}秒后`;
-  if (diff < 3600000) return `${Math.ceil(diff/60000)}分钟后`;
-  if (diff < 86400000) return `${(diff/3600000).toFixed(1)}小时后`;
-  return `${(diff/86400000).toFixed(1)}天后`;
+  if (diff <= 0) return t('next.now');
+  if (diff < 60000) return t('next.s', { n: Math.ceil(diff/1000) });
+  if (diff < 3600000) return t('next.m', { n: Math.ceil(diff/60000) });
+  if (diff < 86400000) return t('next.h', { n: (diff/3600000).toFixed(1) });
+  return t('next.d', { n: (diff/86400000).toFixed(1) });
 }
 
 function levelLabel(lv) {
-  const labels = ["🌱新","📗Lv1","📘Lv2","📙Lv3","📕Lv4","⭐Lv5","👑永久"];
-  return labels[Math.min(lv, 6)] || "🌱新";
+  const labels = t('lv.labels');
+  return labels[Math.min(lv, 6)] || labels[0];
 }
 
 function levelColor(lv) {
@@ -73,18 +307,31 @@ const DEFAULT_WORD = { selected:false, correctFirst:0, mistakes:0, mastered:fals
 const UserManager = {
   currentUser: null,
 
-  _key() { return "wb3_user_" + this.currentUser; },
-  _histKey() { return "wb3_hist_" + this.currentUser; },
+  // The original Chinese→English course keeps the original keys (old progress stays safe).
+  // Every new course gets its own separate keys, e.g. "wb3_user_amy::en-es".
+  _suffix() { return currentCourse === 'zh-en' ? '' : '::' + currentCourse; },
+  _key() { return "wb3_user_" + this.currentUser + this._suffix(); },
+  _histKey() { return "wb3_hist_" + this.currentUser + this._suffix(); },
 
   login(username) {
     this.currentUser = username.trim().toLowerCase();
-    if (!localStorage.getItem(this._key())) {
-      localStorage.setItem(this._key(), JSON.stringify({ wordData: {}, created: Date.now() }));
-    }
-    if (!localStorage.getItem(this._histKey())) {
-      localStorage.setItem(this._histKey(), JSON.stringify({ daily: {} }));
-    }
+    this._initStorage();
+  },
+
+  _initStorage() {
+    try {
+      if (!localStorage.getItem(this._key())) {
+        localStorage.setItem(this._key(), JSON.stringify({ wordData: {}, created: Date.now() }));
+      }
+      if (!localStorage.getItem(this._histKey())) {
+        localStorage.setItem(this._histKey(), JSON.stringify({ daily: {} }));
+      }
+    } catch(e) {}
     this.decayOverdue();
+  },
+
+  onCourseChange() {
+    if (this.currentUser) this._initStorage();
   },
 
   logout() { this.currentUser = null; },
@@ -136,7 +383,7 @@ const UserManager = {
       const key = d.toISOString().slice(0,10);
       result.push({
         date: key,
-        dayLabel: ['日','一','二','三','四','五','六'][d.getDay()],
+        dayLabel: t('stats.weekdays')[d.getDay()],
         ...(hist.daily[key] || { learned: 0, correct: 0, wrong: 0, reviewed: 0 })
       });
     }
@@ -328,40 +575,42 @@ const Screens = {
     const learnedList = document.getElementById("rLearnedList");
     const userData = UserManager.getAllWordData();
 
+    const none = `<span style="color:var(--text-muted);font-size:12px;">${t('res.none')}</span>`;
+
     correctList.innerHTML = report.correct.map(r => {
       const d = userData[r.word] || {};
       const lv = d.mastered ? 6 : (d.level || 0);
-      const nxt = d.mastered ? "已永久掌握" : formatNextReview(d.nextReview);
+      const nxt = d.mastered ? t('res.forever') : formatNextReview(d.nextReview);
       return `<div class="results-word-detail">
-        <span class="results-word-tag tag-correct">${r.word}</span>
+        <span class="results-word-tag tag-correct">${wordHTML(r.word)}</span>
         <span class="results-level" style="color:${levelColor(lv)}">${levelLabel(lv)}</span>
         <span class="results-next-review">${nxt}</span>
       </div>`;
-    }).join("") || `<span style="color:var(--text-muted);font-size:12px;">无</span>`;
+    }).join("") || none;
 
     wrongList.innerHTML = report.wrong.map(r => {
       const d = userData[r.word] || {};
       const lv = d.mastered ? 6 : (d.level || 0);
       const nxt = formatNextReview(d.nextReview);
       return `<div class="results-word-detail">
-        <span class="results-word-tag tag-wrong">${r.word}</span>
-        <span class="wrong-detail">错${r.wrongCount}次·对${r.correctCount}次</span>
+        <span class="results-word-tag tag-wrong">${wordHTML(r.word)}</span>
+        <span class="wrong-detail">${t('res.detail', { w: r.wrongCount, c: r.correctCount })}</span>
         <span class="results-level" style="color:${levelColor(lv)}">${levelLabel(lv)}</span>
         <span class="results-next-review">${nxt}</span>
       </div>`;
-    }).join("") || `<span style="color:var(--text-muted);font-size:12px;">无</span>`;
+    }).join("") || none;
 
     learnedList.innerHTML = report.allWords.map(r => {
       const d = userData[r.word] || {};
       const lv = d.mastered ? 6 : (d.level || 0);
-      const nxt = d.mastered ? "已永久掌握" : formatNextReview(d.nextReview);
+      const nxt = d.mastered ? t('res.forever') : formatNextReview(d.nextReview);
       return `<div class="results-word-detail learned-item">
-        <span class="learned-word">${r.word}</span>
+        <span class="learned-word">${wordHTML(r.word)}</span>
         <span class="results-level" style="color:${levelColor(lv)}">${levelLabel(lv)}</span>
         <span class="learned-meaning">${r.meaning}</span>
         <span class="results-next-review">${nxt}</span>
       </div>`;
-    }).join("") || `<span style="color:var(--text-muted);font-size:12px;">无</span>`;
+    }).join("") || none;
 
     document.getElementById("rCorrectSection").style.display = report.correct.length ? "" : "none";
     document.getElementById("rWrongSection").style.display   = report.wrong.length ? "" : "none";
@@ -370,8 +619,8 @@ const Screens = {
     if (summaryEl) {
       const allDone = GAME_WORDS.length > 0 && MASTERED.size >= GAME_WORDS.length;
       summaryEl.textContent = allDone
-        ? `🎉 太棒了！全部 ${report.total} 个词已学完！`
-        : `本轮学习了 ${report.total} 个词`;
+        ? t('res.allDone', { n: report.total })
+        : t('res.summary', { n: report.total });
     }
 
     // Record daily stats
@@ -386,20 +635,42 @@ const Screens = {
 //  BOOK SELECTION UI
 // ══════════════════════════════════════════════════════════
 const BookUI = {
-  updateBookCards() {
-    const books = ['xiaoxue','chuzhong','gaozhong','kaoyan','ielts'];
-    const ids = { xiaoxue:'countXiaoxue', chuzhong:'countChuzhong',
-                  gaozhong:'countGaozhong', kaoyan:'countKaoyan', ielts:'countIelts' };
-    const progs = { xiaoxue:'progXiaoxue', chuzhong:'progChuzhong',
-                    gaozhong:'progGaozhong', kaoyan:'progKaoyan', ielts:'progIelts' };
+  renderCoursePicker() {
+    const el = document.getElementById("coursePicker");
+    if (!el) return;
+    el.innerHTML = `<span class="cp-label">${t('course.label')}</span>` +
+      COURSES_BY_UI[uiLang].map(ck => {
+        const c = COURSES[ck];
+        return `<button type="button" class="cp-btn${ck === currentCourse ? ' active' : ''}" data-course="${ck}">
+          <span class="cp-main">${c.name}</span><span class="cp-sub">${c.sub}</span>
+        </button>`;
+      }).join("");
+  },
 
-    books.forEach(bk => {
+  renderBookGrid() {
+    const grid = document.getElementById("bookGrid");
+    const books = COURSES[currentCourse].books;
+    const delays = ['anim-d1','anim-d2','anim-d3','anim-d3','anim-d4'];
+    grid.classList.toggle("few", books.length < 4);
+    grid.innerHTML = books.map((bk, i) => {
+      const def = BOOK_DEFS[bk];
       const stats = UserManager.getBookStats(bk);
-      const el = document.getElementById(ids[bk]);
-      if (el) el.textContent = `${stats.total} 词 · 已掌握 ${stats.mastered}`;
-      const prog = document.getElementById(progs[bk]);
-      if (prog) prog.style.width = (stats.total > 0 ? (stats.mastered / stats.total * 100) : 0) + '%';
-    });
+      const pct = stats.total > 0 ? (stats.mastered / stats.total * 100) : 0;
+      const sub = t('book.' + bk + '.sub');
+      const subHTML = sub !== 'book.' + bk + '.sub' ? `<div class="book-sub">${sub}</div>` : '';
+      return `<div class="book-card bk-${def.theme} anim-in ${delays[i] || 'anim-d4'}" data-book="${bk}">
+        <div class="book-visual"><span class="book-emoji">${def.emoji}</span></div>
+        <div class="book-level">${bookLabel(bk)}</div>
+        ${subHTML}
+        <div class="book-count">${t('book.count', { total: stats.total, mastered: stats.mastered })}</div>
+        <div class="book-progress"><div class="book-progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join("");
+  },
+
+  updateBookCards() {
+    this.renderCoursePicker();
+    this.renderBookGrid();
 
     // Today summary
     const today = UserManager.getDailyHistory(1)[0];
@@ -407,15 +678,15 @@ const BookUI = {
     document.getElementById("todaySummary").innerHTML = `
       <div class="today-stat">
         <span class="ts-icon">📚</span>
-        <div class="ts-info"><div class="ts-num" style="color:var(--blue);">${today.learned}</div><div class="ts-label">今日学习</div></div>
+        <div class="ts-info"><div class="ts-num" style="color:var(--blue);">${today.learned}</div><div class="ts-label">${t('today.learned')}</div></div>
       </div>
       <div class="today-stat">
         <span class="ts-icon">✅</span>
-        <div class="ts-info"><div class="ts-num" style="color:var(--green);">${today.correct}</div><div class="ts-label">答对</div></div>
+        <div class="ts-info"><div class="ts-num" style="color:var(--green);">${today.correct}</div><div class="ts-label">${t('today.correct')}</div></div>
       </div>
       <div class="today-stat">
         <span class="ts-icon">📝</span>
-        <div class="ts-info"><div class="ts-num" style="color:var(--red);">${totalWrong}</div><div class="ts-label">错词本</div></div>
+        <div class="ts-info"><div class="ts-num" style="color:var(--red);">${totalWrong}</div><div class="ts-label">${t('today.notebook')}</div></div>
       </div>
     `;
 
@@ -457,7 +728,7 @@ const StatsUI = {
       const border = d.learned > 0 ? 'rgba(59,130,246,0.3)' : 'rgba(255,255,255,0.05)';
       return `<div class="stats-day" style="background:${bg};border:1px solid ${border}">
         <div class="sd-num" style="color:${d.learned > 0 ? '#60a5fa' : 'var(--text-muted)'}">${d.learned}</div>
-        <div class="sd-label">周${d.dayLabel}</div>
+        <div class="sd-label">${d.dayLabel}</div>
       </div>`;
     }).join("");
   },
@@ -575,8 +846,7 @@ const StatsUI = {
   renderReviewSchedule() {
     const levels = UserManager.getLevelDistribution();
     const total = levels.reduce((a, b) => a + b, 0) || 1;
-    const labels = ['🌱 新词 (未学习)', '📗 Lv1 (5分钟)', '📘 Lv2 (30分钟)',
-                    '📙 Lv3 (12小时)', '📕 Lv4 (1天)', '⭐ Lv5 (3天)', '👑 永久掌握'];
+    const labels = t('stats.levels');
     const colors = ['#94a3b8','#22c55e','#3b82f6','#f59e0b','#ef4444','#a855f7','#fbbf24'];
 
     const container = document.getElementById("reviewSchedule");
@@ -616,7 +886,7 @@ const NotebookUI = {
     if (words.length === 0) {
       list.innerHTML = `<div class="notebook-empty">
         <div style="font-size:48px;margin-bottom:12px;">🎉</div>
-        <div>还没有错词，继续加油！</div>
+        <div>${t('nb.empty')}</div>
       </div>`;
       return;
     }
@@ -624,9 +894,9 @@ const NotebookUI = {
     list.innerHTML = words.map(w => {
       const lv = w.mastered ? 6 : w.level;
       return `<div class="notebook-word">
-        <span class="nw-word">${w.word}</span>
+        <span class="nw-word">${wordHTML(w.word)}</span>
         <span class="nw-meaning">${w.meaning}</span>
-        <span class="nw-mistakes">错${w.mistakes}次</span>
+        <span class="nw-mistakes">${t('wrongN', { n: w.mistakes })}</span>
         <span class="nw-level" style="color:${levelColor(lv)}">${levelLabel(lv)}</span>
       </div>`;
     }).join("");
@@ -729,14 +999,14 @@ const DictUI = {
       const btn = document.getElementById("randomPickBtn");
       const label = btn.querySelector(".dice-label");
       if (label) {
-        label.textContent = "✅ 已选 " + picked.length + " 词";
-        setTimeout(() => { label.textContent = "随机选词"; }, 1500);
+        label.textContent = t('dict.picked', { n: picked.length });
+        setTimeout(() => { label.textContent = t('dict.random'); }, 1500);
       }
     });
 
     this.els.reviewStartBtn.addEventListener("click", () => {
       const dueWords = UserManager.getReviewDueWords();
-      if (dueWords.length < 3) { alert("待复习词少于3个，请稍后再来！"); return; }
+      if (dueWords.length < 3) { alert(t('alert.reviewMin3')); return; }
       UserManager.batchSetSelected(ALL_WORDS.map(w => w.word), false);
       UserManager.batchSetSelected(dueWords.map(w => w.word), true);
       this.rebuild();
@@ -766,7 +1036,7 @@ const DictUI = {
   },
 
   onBookChange() {
-    document.getElementById("dictTitle").textContent = "📖 " + WORD_BOOKS[currentBook].label;
+    document.getElementById("dictTitle").textContent = "📖 " + bookLabel(currentBook);
     this.els.search.value = '';
     this.searchTerm = '';
     this.filter = 'all';
@@ -784,8 +1054,11 @@ const DictUI = {
     })[this.filter]?.classList.add("active");
   },
 
+  // First letter used for A–Z grouping (Spanish: without article/accents, Chinese: pinyin)
+  groupKey(w) { return (w._sort || w.word)[0].toUpperCase(); },
+
   buildLetterNav() {
-    const letters = new Set(ALL_WORDS.map(w => w.word[0].toUpperCase()));
+    const letters = new Set(ALL_WORDS.map(w => this.groupKey(w)));
     this.els.letterNav.innerHTML = "";
     for (let c = 65; c <= 90; c++) {
       const letter = String.fromCharCode(c);
@@ -818,9 +1091,12 @@ const DictUI = {
                _level: level, _nextReview: nextReview, _isDue: isDue };
     });
     if (this.searchTerm) {
+      const term = this.searchTerm;
+      const plain = stripAccents(term).replace(/\s+/g, '');   // "nino" finds "niño", "nihao" finds "你好"
       words = words.filter(w =>
-        w.word.toLowerCase().includes(this.searchTerm) ||
-        w.meaning.includes(this.searchTerm));
+        w.word.toLowerCase().includes(term) ||
+        w.meaning.includes(term) ||
+        (w._search !== undefined && (w._search.includes(plain) || w.meaning.toLowerCase().includes(term))));
     }
     if (this.filter === "checked")  words = words.filter(w => w._selected);
     if (this.filter === "wrong")    words = words.filter(w => w._mistakes > 0 && !w._mastered);
@@ -835,7 +1111,7 @@ const DictUI = {
     this.flatItems = [];
     let curLetter = "";
     active.forEach(w => {
-      const fl = w.word[0].toUpperCase();
+      const fl = this.groupKey(w);
       if (fl !== curLetter) { curLetter = fl; this.flatItems.push({ type: "letter", letter: fl }); }
       this.flatItems.push({ type: "word", w, mastered: false });
     });
@@ -843,7 +1119,7 @@ const DictUI = {
       this.flatItems.push({ type: "divider", count: mastered.length });
       curLetter = "";
       mastered.forEach(w => {
-        const fl = w.word[0].toUpperCase();
+        const fl = this.groupKey(w);
         if (fl !== curLetter) { curLetter = fl; this.flatItems.push({ type: "letter", letter: "m-" + fl, display: fl }); }
         this.flatItems.push({ type: "word", w, mastered: true });
       });
@@ -866,7 +1142,7 @@ const DictUI = {
       if (d?.mastered) masteredCount++;
       if (d && !d.mastered && d.level > 0 && d.nextReview && d.nextReview <= now) reviewDueCount++;
     });
-    this.els.stats.textContent = `已选 ${selectedCount} · 掌握 ${masteredCount} · 共 ${ALL_WORDS.length}`;
+    this.els.stats.textContent = t('dict.stats', { s: selectedCount, m: masteredCount, t: ALL_WORDS.length });
     this.els.startBtn.disabled = selectedCount < 3;
     if (reviewDueCount > 0) {
       this.els.reviewBanner.style.display = "flex";
@@ -899,14 +1175,14 @@ const DictUI = {
       if (it.type === "letter") {
         parts.push(`<div class="letter-group" style="height:${HDR_H}px;line-height:${HDR_H}px;">${it.display || it.letter}</div>`);
       } else if (it.type === "divider") {
-        parts.push(`<div class="mastered-divider" style="height:${HDR_H}px;line-height:${HDR_H}px;">✅ 已掌握 (${it.count} 词)</div>`);
+        parts.push(`<div class="mastered-divider" style="height:${HDR_H}px;line-height:${HDR_H}px;">${t('dict.masteredDiv', { n: it.count })}</div>`);
       } else {
         parts.push(this.wordRowHTML(it.w, it.mastered));
       }
     }
 
     if (items.length === 0) {
-      this.vsTotal.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-muted);">没有找到词语</div>`;
+      this.vsTotal.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-muted);">${t('dict.empty')}</div>`;
       return;
     }
 
@@ -933,7 +1209,7 @@ const DictUI = {
         <span class="word-review-time">${reviewText}</span></div>`;
     } else if (w._mistakes > 0) {
       statusHTML = `<div class="word-meta"><span class="word-level" style="color:${lvCol}">${lvText}</span>
-        <span class="word-review-time">错${w._mistakes}次</span></div>`;
+        <span class="word-review-time">${t('wrongN', { n: w._mistakes })}</span></div>`;
     }
 
     const pct = Math.min(100, (lv / 6) * 100);
@@ -942,7 +1218,7 @@ const DictUI = {
     return `<div class="word-row${checkedClass}${masteredClass}${dueClass}" data-word="${w.word}" style="height:${this.ROW_H}px;">
       <div class="word-check">${w._selected ? "✓" : ""}</div>
       <div class="word-info">
-        <div class="word-en">${w.word}</div>
+        <div class="word-en">${w.pinyin ? `${w.word}<span class="word-pinyin">${w.pinyin}</span>` : w.word}</div>
         <div class="word-cn">${w.meaning}</div>
         ${barHTML}
       </div>
@@ -1123,7 +1399,42 @@ function beep(scene, freq=880, dur=0.08, type="sine", vol=0.05) {
   } catch(e) {}
 }
 
+// Spanish: Spain accent, then Latin-American accent. Chinese: Mandarin.
+const SPEECH_LANGS = {
+  es: [['es-ES'], ['es-MX', 'es-US', 'es-419']],
+  zh: [['zh-CN', 'zh-Hans-CN', 'cmn-Hans-CN']],
+};
+
 function speakWord(word) {
+  const target = COURSES[currentCourse].target;
+  if (target === 'en') return speakEnglish(word);
+  if (!window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices();
+    const norm = (l) => (l || '').replace('_', '-').toLowerCase();
+    const used = new Set();
+    const utters = [];
+    SPEECH_LANGS[target].forEach((langs, i) => {
+      let voice = null;
+      for (const l of langs) { voice = voices.find(v => norm(v.lang) === l.toLowerCase()); if (voice) break; }
+      if (!voice) voice = voices.find(v => norm(v.lang).startsWith(target));
+      if (i > 0 && (!voice || used.has(voice.voiceURI))) return;   // don't repeat the same voice twice
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = voice ? voice.lang : langs[0];
+      u.rate = 0.85;
+      if (voice) { u.voice = voice; used.add(voice.voiceURI); }
+      utters.push(u);
+    });
+    utters.forEach((u, i) => {
+      if (i < utters.length - 1) u.onend = () => { setTimeout(() => window.speechSynthesis.speak(utters[i + 1]), 350); };
+    });
+    if (utters[0]) window.speechSynthesis.speak(utters[0]);
+  } catch(e) { console.warn("TTS error:", e); }
+}
+
+// Original English pronunciation (British, then American) — unchanged
+function speakEnglish(word) {
   if (!window.speechSynthesis) return;
   try {
     window.speechSynthesis.cancel();
@@ -1201,9 +1512,9 @@ class GameScene extends Phaser.Scene {
     this.revealBg = this.add.rectangle(W/2, H/2, 580, 140, 0x0f172a, 0.96).setStrokeStyle(2, 0xfbbf24).setDepth(22).setAlpha(0);
     this.revealLine1 = this.add.text(W/2, H/2-28, "", { fontSize:"24px", fontStyle:"bold", color:"#fbbf24", align:"center", wordWrap:{width:550} }).setOrigin(0.5).setDepth(23).setAlpha(0);
     this.revealLine2 = this.add.text(W/2, H/2+20, "", { fontSize:"18px", color:"#e2e8f0", align:"center", wordWrap:{width:550} }).setOrigin(0.5).setDepth(23).setAlpha(0);
-    this.makeButton(80, H-22, 130, 34, "⏭ 下一题", ()=>{ safeResumeAudio(this); this.finishRoundAndNext(); });
-    this.studyBtn = this.makeButton(225, H-22, 160, 34, "📚 学习模式 OFF", ()=>{ safeResumeAudio(this); this.toggleStudyMode(); });
-    this.makeButton(410, H-22, 130, 34, "📊 结束学习", ()=>{ safeResumeAudio(this); this.endSession(); });
+    this.makeButton(80, H-22, 130, 34, t('g.next'), ()=>{ safeResumeAudio(this); this.finishRoundAndNext(); });
+    this.studyBtn = this.makeButton(225, H-22, 160, 34, t('g.study')+"OFF", ()=>{ safeResumeAudio(this); this.toggleStudyMode(); });
+    this.makeButton(410, H-22, 130, 34, t('g.end'), ()=>{ safeResumeAudio(this); this.endSession(); });
     this.input.on("pointerdown", ()=>{ safeResumeAudio(this); });
     this.bindDrag();
     this.newRound();
@@ -1245,7 +1556,7 @@ class GameScene extends Phaser.Scene {
 
   toggleStudyMode() {
     this.studyMode=!this.studyMode;
-    this.studyBtn.lb.setText("📚 学习模式 "+(this.studyMode?"ON ✓":"OFF"));
+    this.studyBtn.lb.setText(t('g.study')+(this.studyMode?"ON ✓":"OFF"));
     this.studyBtn.bg.setFillStyle(this.studyMode?0x0284c7:0x1e293b);
   }
 
@@ -1414,7 +1725,7 @@ class GameScene extends Phaser.Scene {
         if(this.timeLeft<=3&&this.timeLeft>0)beep(this,440,0.05,"square",0.03);
         if(this.timeLeft===0&&!this.launched&&!this.roundFinished){
           this.timerActive=false;
-          this.showBanner("⏰ 超时！","#94a3b8");
+          this.showBanner(t('g.timeout'),"#94a3b8");
           this.time.delayedCall(300,()=>this.onChoose(false,W/2,H/2,null));
         }
       }
@@ -1506,16 +1817,16 @@ class GameScene extends Phaser.Scene {
       this.score+=add; this.scoreText.setText("Score: "+this.score);
       this.updateStreakDisplay();
       markCorrect(this.q.correct);
-      this.masteredText.setText(MASTERED.size>0?"✅ 已掌握 "+MASTERED.size+" 词":"");
+      this.masteredText.setText(MASTERED.size>0?t('g.mastered',{n:MASTERED.size}):"");
       Session.record(this.q.correct.word,this.q.correct.meaning,true);
       if(pm?.pig)this.pigFlyOff(pm);
       let txt="✅ CORRECT!",col="#065f46";
       if(this.streak>=8){txt="🏆 PERFECT!!!";col="#7c3aed";}
       else if(this.streak>=5){txt="⚡ COMBO ×"+this.streak+"!";col="#dc2626";}
       else if(this.streak>=3){txt="🎯 NICE SHOT!";col="#d97706";}
-      else if(this.streak>=2){txt="✅ ×"+this.streak+" 连击";col="#0369a1";}
+      else if(this.streak>=2){txt=t('g.combo',{n:this.streak});col="#0369a1";}
       this.showBanner(txt,col);
-      this.tipText.setText("✅ +"+add+"  连击 ×"+this.streak);
+      this.tipText.setText(t('g.tipCorrect',{add:add,n:this.streak}));
       this.cameras.main.setBackgroundColor(this.bgPalette[Math.min(Math.floor(this.streak/2),this.bgPalette.length-1)]);
       beep(this,920,0.09,"sine",0.06);
       if(this.streak>=3)beep(this,1100+this.streak*40,0.06,"sine",0.04);
@@ -1526,7 +1837,7 @@ class GameScene extends Phaser.Scene {
       this.cameras.main.setBackgroundColor(this.bgPalette[0]);
       this.updateStreakDisplay();
       if(this.launched&&this.bird?.body)this.birdBounceBack();
-      this.tipText.setText("❌ 答错了！看正确答案...");
+      this.tipText.setText(t('g.tipWrong'));
       this.showBanner("❌ WRONG!","#991b1b");
       beep(this,220,0.14,"sawtooth",0.06);
       addToRevenge(this.q.correct);
@@ -1575,7 +1886,7 @@ class GameScene extends Phaser.Scene {
   }
 
   showReveal(word,meaning) {
-    this.revealLine1.setText("✓ 正确答案："+word);
+    this.revealLine1.setText(t('g.answer')+displayWord(word));
     this.revealLine2.setText(meaning.length>60?meaning.slice(0,60)+"…":meaning);
     this.tweens.add({targets:[this.revealBg,this.revealLine1,this.revealLine2],alpha:1,duration:200});
     this.time.delayedCall(2100,()=>{
@@ -1610,36 +1921,36 @@ class GameScene extends Phaser.Scene {
     this.pigMeta=[];
     this.birdIndex=(this.birdIndex+1)%this.birdCycle.length;
     this.birdType=this.birdCycle[this.birdIndex];
-    const COLOR_NAMES={RED:"🔴 红鸟",BLUE:"🔵 蓝鸟",BLACK:"⚫ 黑鸟",GREEN:"🟢 绿鸟",YELLOW:"🟡 黄鸟",ORANGE:"🟠 橙鸟",PURPLE:"🟣 紫鸟",PINK:"🩷 粉鸟",CYAN:"🩵 青鸟",TEAL:"💚 碧鸟"};
+    const COLOR_NAMES=t('g.birds');
     this.birdLabel.setText(COLOR_NAMES[this.birdType]||this.birdType);
     this.levelQ++;
     if(this.levelQ>5){this.levelQ=1;this.level++;this.showBanner("🎉 LEVEL "+this.level+"!","#fbbf24");}
     const imCount=REVENGE_POOL.filter(r=>r.immediate>0).length;
     const spCount=REVENGE_POOL.filter(r=>r.immediate===0).length;
     let ri="";
-    if(imCount>0)ri="  ⚡立即复习:"+imCount+"词";
-    else if(spCount>0)ri="  🔁待复习:"+spCount+"词";
+    if(imCount>0)ri=t('g.reviewNow',{n:imCount});
+    else if(spCount>0)ri=t('g.reviewLater',{n:spCount});
     const remaining=GAME_WORDS.filter(w=>!MASTERED.has(w.word)).length;
-    this.levelText.setText("第"+this.level+"关  Q"+this.levelQ+"/5  剩余:"+remaining+"词"+ri);
-    this.tipText.setText("拖鸟→发射，击中正确答案的猪！");
-    this.masteredText.setText(MASTERED.size>0?"✅ 已掌握 "+MASTERED.size+"/"+GAME_WORDS.length+" 词":"");
+    this.levelText.setText(t('g.levelLine',{lv:this.level,q:this.levelQ,r:remaining})+ri);
+    this.tipText.setText(t('g.tip'));
+    this.masteredText.setText(MASTERED.size>0?t('g.masteredOf',{n:MASTERED.size,t:GAME_WORDS.length}):"");
     this.spawnLevelBlocks();
     this.q=makeQuestion();
     speakWord(this.q.correct.word);
     if(this.studyMode){
       this.studyPreviewing=true;
-      this.wordText.setText("📖 "+this.q.correct.word+"  →  "+this.q.correct.meaning);
-      this.tipText.setText("📚 学习预览 2秒后开始...");
+      this.wordText.setText("📖 "+displayWord(this.q.correct.word)+"  →  "+this.q.correct.meaning);
+      this.tipText.setText(t('g.preview'));
       this.resetBird();
       this.time.delayedCall(2000,()=>{
         if(!this.studyPreviewing)return;
         this.studyPreviewing=false;
-        this.wordText.setText("WORD: "+this.q.correct.word);
-        this.tipText.setText("拖鸟→发射，击中正确答案的猪！");
+        this.wordText.setText("WORD: "+displayWord(this.q.correct.word));
+        this.tipText.setText(t('g.tip'));
         this.spawnPigs(); this.startTimer();
       });
     } else {
-      this.wordText.setText("WORD: "+this.q.correct.word);
+      this.wordText.setText("WORD: "+displayWord(this.q.correct.word));
       this.spawnPigs(); this.resetBird(); this.startTimer();
     }
   }
@@ -1701,7 +2012,7 @@ document.getElementById("backToBooks").addEventListener("click", () => {
 // Start game
 document.getElementById("startGameBtn").addEventListener("click", () => {
   const selected = UserManager.getSelectedWords();
-  if (selected.length < 3) { alert("请至少选择 3 个词！"); return; }
+  if (selected.length < 3) { alert(t('alert.min3')); return; }
   startGame();
 });
 
@@ -1755,5 +2066,28 @@ document.getElementById("logoutBtn2").addEventListener("click", () => {
   document.getElementById("usernameInput").value = "";
 });
 
-// Show login by default
+// Language switch (中文 / EN) — on the login screen and the book screen
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".lang-toggle button");
+  if (!btn) return;
+  const lang = btn.dataset.lang;
+  if (lang === uiLang || !I18N[lang]) return;
+  uiLang = lang;
+  try { localStorage.setItem('wb_ui_lang', lang); } catch(e) {}
+  setCourse(savedCourseFor(lang));
+  applyStaticI18n();
+  if (UserManager.currentUser) BookUI.updateBookCards();
+});
+
+// "I want to learn" — switch course
+document.getElementById("coursePicker").addEventListener("click", (e) => {
+  const btn = e.target.closest(".cp-btn");
+  if (!btn || btn.dataset.course === currentCourse) return;
+  setCourse(btn.dataset.course);
+  BookUI.updateBookCards();
+});
+
+// Start-up: pick language + course, translate the page, show login
+setCourse(savedCourseFor(uiLang));
+applyStaticI18n();
 Screens.show("loginScreen");
