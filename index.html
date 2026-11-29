@@ -163,14 +163,15 @@
     }
     .book-header {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 24px; flex-wrap: wrap; gap: 10px;
     }
+    @media (max-width: 520px) { .book-header h2 { font-size: 22px; } }
     .book-header h2 {
       font-family: var(--font-en);
       font-size: 28px; font-weight: 700;
       color: var(--accent);
     }
-    .book-header-btns { display: flex; gap: 8px; }
+    .book-header-btns { display: flex; gap: 8px; align-items: center; }
     .btn-icon {
       width: 42px; height: 42px;
       display: flex; align-items: center; justify-content: center;
@@ -294,31 +295,90 @@
       transition: width 0.4s;
     }
 
-    /* Book colors */
-    .book-xiaoxue::before { background: linear-gradient(90deg, #22c55e, #4ade80); }
-    .book-xiaoxue .book-visual { background: linear-gradient(135deg, #166534, #22c55e); }
-    .book-xiaoxue .book-level { color: #4ade80; }
-    .book-xiaoxue .book-progress-fill { background: #22c55e; }
+    /* Book colors (themes — same colors as the original five books) */
+    .bk-green::before { background: linear-gradient(90deg, #22c55e, #4ade80); }
+    .bk-green .book-visual { background: linear-gradient(135deg, #166534, #22c55e); }
+    .bk-green .book-level { color: #4ade80; }
+    .bk-green .book-progress-fill { background: #22c55e; }
 
-    .book-chuzhong::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-    .book-chuzhong .book-visual { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-    .book-chuzhong .book-level { color: #60a5fa; }
-    .book-chuzhong .book-progress-fill { background: #3b82f6; }
+    .bk-blue::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .bk-blue .book-visual { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    .bk-blue .book-level { color: #60a5fa; }
+    .bk-blue .book-progress-fill { background: #3b82f6; }
 
-    .book-gaozhong::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-    .book-gaozhong .book-visual { background: linear-gradient(135deg, #78350f, #f59e0b); }
-    .book-gaozhong .book-level { color: #fbbf24; }
-    .book-gaozhong .book-progress-fill { background: #f59e0b; }
+    .bk-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .bk-amber .book-visual { background: linear-gradient(135deg, #78350f, #f59e0b); }
+    .bk-amber .book-level { color: #fbbf24; }
+    .bk-amber .book-progress-fill { background: #f59e0b; }
 
-    .book-ielts::before { background: linear-gradient(90deg, #a855f7, #c084fc); }
-    .book-ielts .book-visual { background: linear-gradient(135deg, #581c87, #a855f7); }
-    .book-ielts .book-level { color: #c084fc; }
-    .book-ielts .book-progress-fill { background: #a855f7; }
+    .bk-purple::before { background: linear-gradient(90deg, #a855f7, #c084fc); }
+    .bk-purple .book-visual { background: linear-gradient(135deg, #581c87, #a855f7); }
+    .bk-purple .book-level { color: #c084fc; }
+    .bk-purple .book-progress-fill { background: #a855f7; }
 
-    .book-kaoyan::before { background: linear-gradient(90deg, #ef4444, #f87171); }
-    .book-kaoyan .book-visual { background: linear-gradient(135deg, #7f1d1d, #ef4444); }
-    .book-kaoyan .book-level { color: #f87171; }
-    .book-kaoyan .book-progress-fill { background: #ef4444; }
+    .bk-red::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+    .bk-red .book-visual { background: linear-gradient(135deg, #7f1d1d, #ef4444); }
+    .bk-red .book-level { color: #f87171; }
+    .bk-red .book-progress-fill { background: #ef4444; }
+
+    .book-card .book-sub {
+      font-size: 11px; color: var(--text-muted);
+      line-height: 1.4; margin-bottom: 4px;
+    }
+    /* Courses with only 2–3 books: keep cards a normal size and centered */
+    .book-grid.few {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+      justify-content: center;
+    }
+
+    /* ── Language switch (中文 / EN) ─────────────── */
+    .lang-toggle {
+      display: inline-flex; gap: 2px; padding: 3px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .lang-toggle button {
+      border: none; background: transparent; cursor: pointer;
+      color: var(--text-dim); font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+      font-family: var(--font-cn); transition: all 0.15s;
+    }
+    .lang-toggle button:hover { color: var(--text); }
+    .lang-toggle button.active { background: var(--accent); color: #1a1a2e; }
+    .login-top { display: flex; justify-content: center; margin-bottom: 14px; }
+
+    /* ── Course picker ("I want to learn") ──────── */
+    .course-picker {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .cp-label { font-size: 14px; font-weight: 600; color: var(--text-dim); }
+    .cp-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      min-width: 130px; padding: 9px 18px;
+      background: var(--bg-card); border: 2px solid var(--border);
+      border-radius: 14px; cursor: pointer; color: var(--text);
+      font-family: var(--font-cn); transition: all 0.2s;
+    }
+    .cp-btn:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+    .cp-btn.active {
+      border-color: var(--accent); background: var(--bg-hover);
+      box-shadow: 0 0 0 3px rgba(251,191,36,0.15);
+    }
+    .cp-main { font-size: 16px; font-weight: 700; }
+    .cp-btn.active .cp-main { color: var(--accent); }
+    .cp-sub { font-size: 11px; color: var(--text-dim); }
+    @media (max-width: 520px) {
+      .cp-label { width: 100%; text-align: center; }
+      .cp-btn { min-width: 120px; }
+    }
+
+    /* Pinyin shown next to Chinese words */
+    .word-pinyin {
+      font-family: var(--font-en); font-size: 0.85em; font-weight: 500;
+      color: var(--accent); margin-left: 8px;
+    }
+    .results-word-tag .word-pinyin { color: inherit; opacity: 0.8; margin-left: 5px; }
 
     /* ── Today's learning summary (on book screen) ── */
     .today-summary {
@@ -758,6 +818,13 @@
     .anim-d2 { animation-delay: 0.1s; }
     .anim-d3 { animation-delay: 0.15s; }
     .anim-d4 { animation-delay: 0.2s; }
+
+    /* Safe centering: centered when it fits, scrolls from the top when the page is taller than the screen */
+    #loginScreen, #bookScreen, #statsScreen, #notebookScreen, #resultsScreen { justify-content: flex-start; }
+    #loginScreen { padding: 16px 0; }
+    .login-box, .book-screen-inner, .stats-inner, .notebook-inner, .results-box {
+      margin-top: auto; margin-bottom: auto; flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -765,39 +832,46 @@
   <!-- ═══ LOGIN SCREEN ═══ -->
   <div id="loginScreen" class="overlay">
     <div class="login-box">
+      <div class="login-top">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
       <div class="login-birds">🐦 🐤 🐥</div>
       <h1>Word Birds</h1>
-      <p class="subtitle">用小鸟砸猪的方式背单词，谁说学习不能好玩？</p>
+      <p class="subtitle" data-i18n="login.subtitle">用小鸟砸猪的方式背单词，谁说学习不能好玩？</p>
 
       <div class="ebbinghaus-banner">
         <div class="eb-title">
-          <span>🧠</span> 基于艾宾浩斯遗忘曲线的科学记忆系统
+          <span>🧠</span> <b data-i18n="login.ebTitle">基于艾宾浩斯遗忘曲线的科学记忆系统</b>
         </div>
-        <div class="eb-desc">
-          艾宾浩斯研究发现：新学内容在 20 分钟后遗忘 42%，1 小时后 56%，1 天后 74%。
+        <div class="eb-desc" data-i18n="login.ebDesc">
+          艾宾浩斯研究发现：新学内容在 20 分钟后遗忘 42%，1 小时后 56%，1 天后约 66%。
           本系统根据遗忘规律，在最佳复习时间点自动提醒你复习，用最少时间实现最强记忆！
         </div>
         <div class="eb-intervals">
-          <div class="eb-pill"><span class="ep-icon">🌱</span> 5分钟</div>
-          <div class="eb-pill"><span class="ep-icon">📗</span> 30分钟</div>
-          <div class="eb-pill"><span class="ep-icon">📘</span> 12小时</div>
-          <div class="eb-pill"><span class="ep-icon">📙</span> 1天</div>
-          <div class="eb-pill"><span class="ep-icon">📕</span> 3天</div>
-          <div class="eb-pill"><span class="ep-icon">⭐</span> 7天</div>
-          <div class="eb-pill"><span class="ep-icon">👑</span> 永久记忆</div>
+          <div class="eb-pill"><span class="ep-icon">🌱</span> <span data-i18n="pill.5m">5分钟</span></div>
+          <div class="eb-pill"><span class="ep-icon">📗</span> <span data-i18n="pill.30m">30分钟</span></div>
+          <div class="eb-pill"><span class="ep-icon">📘</span> <span data-i18n="pill.12h">12小时</span></div>
+          <div class="eb-pill"><span class="ep-icon">📙</span> <span data-i18n="pill.1d">1天</span></div>
+          <div class="eb-pill"><span class="ep-icon">📕</span> <span data-i18n="pill.3d">3天</span></div>
+          <div class="eb-pill"><span class="ep-icon">⭐</span> <span data-i18n="pill.7d">7天</span></div>
+          <div class="eb-pill"><span class="ep-icon">👑</span> <span data-i18n="pill.forever">永久记忆</span></div>
         </div>
       </div>
 
       <div class="login-features">
-        <div class="login-feature"><span>📚</span><span>4大词库</span></div>
-        <div class="login-feature"><span>🔊</span><span>英美发音</span></div>
-        <div class="login-feature"><span>📊</span><span>遗忘曲线</span></div>
-        <div class="login-feature"><span>📝</span><span>错词本</span></div>
+        <div class="login-feature"><span>📚</span><span data-i18n="feat.books">多套词书</span></div>
+        <div class="login-feature"><span>🌍</span><span data-i18n="feat.langs">英语 · 西班牙语</span></div>
+        <div class="login-feature"><span>🔊</span><span data-i18n="feat.audio">单词发音</span></div>
+        <div class="login-feature"><span>📊</span><span data-i18n="feat.curve">遗忘曲线</span></div>
+        <div class="login-feature"><span>📝</span><span data-i18n="feat.notebook">错词本</span></div>
       </div>
 
-      <input type="text" id="usernameInput" placeholder="给自己取个名字吧 ✏️" autocomplete="off" maxlength="20">
-      <button class="btn-primary" id="loginBtn">🚀 开始学习</button>
-      <p class="login-footer">
+      <input type="text" id="usernameInput" placeholder="给自己取个名字吧 ✏️" data-i18n-ph="login.placeholder" autocomplete="off" maxlength="20">
+      <button class="btn-primary" id="loginBtn" data-i18n="login.btn">🚀 开始学习</button>
+      <p class="login-footer" data-i18n-html="login.footer">
         系统为每位用户建立独立的记忆档案<br>
         答对升级 · 答错重来 · 到期提醒复习
       </p>
@@ -808,67 +882,44 @@
   <div id="bookScreen" class="overlay hidden">
     <div class="book-screen-inner">
       <div class="book-header">
-        <h2>📚 选择词书</h2>
+        <h2 data-i18n="book.title">📚 选择词书</h2>
         <div class="book-header-btns">
-          <button class="btn-icon" id="logoutBtn2" title="退出"><span>🚪</span></button>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="zh">中文</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+          <button class="btn-icon" id="logoutBtn2" title="退出" data-i18n-title="book.logout"><span>🚪</span></button>
         </div>
       </div>
+
+      <!-- "我想学 / I want to learn" — filled by main.js -->
+      <div class="course-picker" id="coursePicker"></div>
 
       <div class="today-summary" id="todaySummary"></div>
 
-      <div class="book-grid" id="bookGrid">
-        <div class="book-card book-xiaoxue anim-in anim-d1" data-book="xiaoxue">
-          <div class="book-visual"><span class="book-emoji">🌿</span></div>
-          <div class="book-level">小学词汇</div>
-          <div class="book-count" id="countXiaoxue">953 词</div>
-          <div class="book-progress"><div class="book-progress-fill" id="progXiaoxue" style="width:0%"></div></div>
-        </div>
-        <div class="book-card book-chuzhong anim-in anim-d2" data-book="chuzhong">
-          <div class="book-visual"><span class="book-emoji">📖</span></div>
-          <div class="book-level">初中词汇</div>
-          <div class="book-count" id="countChuzhong">1799 词</div>
-          <div class="book-progress"><div class="book-progress-fill" id="progChuzhong" style="width:0%"></div></div>
-        </div>
-        <div class="book-card book-gaozhong anim-in anim-d3" data-book="gaozhong">
-          <div class="book-visual"><span class="book-emoji">🎓</span></div>
-          <div class="book-level">高中词汇</div>
-          <div class="book-count" id="countGaozhong">4196 词</div>
-          <div class="book-progress"><div class="book-progress-fill" id="progGaozhong" style="width:0%"></div></div>
-        </div>
-        <div class="book-card book-kaoyan anim-in anim-d3" data-book="kaoyan">
-          <div class="book-visual"><span class="book-emoji">🏆</span></div>
-          <div class="book-level">考研词汇</div>
-          <div class="book-count" id="countKaoyan">5490 词</div>
-          <div class="book-progress"><div class="book-progress-fill" id="progKaoyan" style="width:0%"></div></div>
-        </div>
-        <div class="book-card book-ielts anim-in anim-d4" data-book="ielts">
-          <div class="book-visual"><span class="book-emoji">🌍</span></div>
-          <div class="book-level">雅思词汇</div>
-          <div class="book-count" id="countIelts">7896 词</div>
-          <div class="book-progress"><div class="book-progress-fill" id="progIelts" style="width:0%"></div></div>
-        </div>
-      </div>
+      <!-- Book cards are drawn by main.js for the chosen course -->
+      <div class="book-grid" id="bookGrid"></div>
 
       <!-- ── Feature entry cards with labels ── -->
       <div class="feature-entries">
         <div class="feature-entry" id="statsBtn">
           <div class="fe-icon fe-stats-icon">📊</div>
           <div class="fe-info">
-            <div class="fe-title fe-stats-title">记忆曲线</div>
-            <div class="fe-desc">查看遗忘曲线、复习进度、每日学习统计</div>
+            <div class="fe-title fe-stats-title" data-i18n="entry.stats">记忆曲线</div>
+            <div class="fe-desc" data-i18n="entry.statsDesc">查看遗忘曲线、复习进度、每日学习统计</div>
           </div>
         </div>
         <div class="feature-entry" id="notebookBtn">
           <div class="fe-icon fe-notebook-icon">📝</div>
           <div class="fe-info">
-            <div class="fe-title fe-notebook-title">我的错词本 <span id="nbBadgeInline" style="display:none;font-size:12px;background:var(--red);color:#fff;padding:1px 7px;border-radius:8px;margin-left:6px;"></span></div>
-            <div class="fe-desc">记录所有答错的词，按错误次数排序复习</div>
+            <div class="fe-title fe-notebook-title"><span data-i18n="entry.nb">我的错词本</span> <span id="nbBadgeInline" style="display:none;font-size:12px;background:var(--red);color:#fff;padding:1px 7px;border-radius:8px;margin-left:6px;"></span></div>
+            <div class="fe-desc" data-i18n="entry.nbDesc">记录所有答错的词，按错误次数排序复习</div>
           </div>
         </div>
       </div>
 
       <p style="font-size:12px;color:var(--text-muted);text-align:center;">
-        <span id="welcomeUser"></span> · 点击词书进入学习
+        <span id="welcomeUser"></span> · <span data-i18n="book.hint">点击词书进入学习</span>
       </p>
     </div>
   </div>
@@ -878,21 +929,21 @@
     <div class="stats-inner">
       <div class="stats-back-row">
         <button class="btn-back" id="statsBackBtn">←</button>
-        <h2>📊 记忆曲线</h2>
+        <h2 data-i18n="stats.h2">📊 记忆曲线</h2>
       </div>
       <div class="stats-card">
-        <h3><span>📅</span> 最近7天学习</h3>
+        <h3><span>📅</span> <b data-i18n="stats.week">最近7天学习</b></h3>
         <div class="stats-day-grid" id="weekGrid"></div>
       </div>
       <div class="stats-card">
-        <h3><span>📈</span> 你的遗忘曲线</h3>
+        <h3><span>📈</span> <b data-i18n="stats.curve">你的遗忘曲线</b></h3>
         <div class="curve-canvas-wrap"><canvas id="curveCanvas"></canvas></div>
-        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;">
+        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;" data-i18n="stats.curveNote">
           理论曲线(灰) vs 你的实际记忆保留率(彩)
         </p>
       </div>
       <div class="stats-card">
-        <h3><span>⏰</span> 复习进度一览</h3>
+        <h3><span>⏰</span> <b data-i18n="stats.schedule">复习进度一览</b></h3>
         <div class="review-schedule" id="reviewSchedule"></div>
       </div>
     </div>
@@ -903,12 +954,12 @@
     <div class="notebook-inner">
       <div class="stats-back-row">
         <button class="btn-back" id="notebookBackBtn">←</button>
-        <h2>📝 错词本</h2>
+        <h2 data-i18n="nb.h2">📝 错词本</h2>
       </div>
       <div class="notebook-filters" id="nbFilters">
-        <button class="btn-sm active" data-nbf="all">全部错词</button>
-        <button class="btn-sm" data-nbf="current">当前词书</button>
-        <button class="btn-sm" data-nbf="most">错最多</button>
+        <button class="btn-sm active" data-nbf="all" data-i18n="nb.all">全部错词</button>
+        <button class="btn-sm" data-nbf="current" data-i18n="nb.current">当前词书</button>
+        <button class="btn-sm" data-nbf="most" data-i18n="nb.most">错最多</button>
       </div>
       <div class="notebook-list" id="notebookList"></div>
     </div>
@@ -918,19 +969,19 @@
   <div id="dictScreen" class="overlay hidden">
     <div class="dict-header">
       <div class="dict-top-row">
-        <span class="dict-title" id="dictTitle">📖 词典</span>
+        <span class="dict-title" id="dictTitle" data-i18n="dict.title">📖 词典</span>
         <span class="dict-stats" id="dictStats">已选 0 词</span>
       </div>
       <div class="dict-controls">
-        <button class="btn-sm" id="backToBooks" style="color:var(--accent);">← 词书</button>
-        <input type="text" class="dict-search" id="dictSearch" placeholder="搜索单词...">
-        <button class="btn-sm" id="filterAll">全部</button>
-        <button class="btn-sm" id="filterChecked">已选</button>
-        <button class="btn-sm" id="filterWrong">需复习</button>
-        <button class="btn-sm" id="filterMastered">已掌握</button>
-        <button class="btn-sm" id="filterReview">待复习</button>
-        <button class="btn-sm" id="selectAllVisible">全选当页</button>
-        <button class="btn-sm" id="deselectAll">清空选择</button>
+        <button class="btn-sm" id="backToBooks" style="color:var(--accent);" data-i18n="dict.back">← 词书</button>
+        <input type="text" class="dict-search" id="dictSearch" placeholder="搜索单词..." data-i18n-ph="dict.search">
+        <button class="btn-sm" id="filterAll" data-i18n="dict.fAll">全部</button>
+        <button class="btn-sm" id="filterChecked" data-i18n="dict.fChecked">已选</button>
+        <button class="btn-sm" id="filterWrong" data-i18n="dict.fWrong">需复习</button>
+        <button class="btn-sm" id="filterMastered" data-i18n="dict.fMastered">已掌握</button>
+        <button class="btn-sm" id="filterReview" data-i18n="dict.fReview">待复习</button>
+        <button class="btn-sm" id="selectAllVisible" data-i18n="dict.selAll">全选当页</button>
+        <button class="btn-sm" id="deselectAll" data-i18n="dict.clear">清空选择</button>
         <span class="random-pick-group">
           <input type="number" id="randomCount" class="random-input" min="3" max="999" value="20" placeholder="数量">
           <button class="btn-dice" id="randomPickBtn">
@@ -971,19 +1022,19 @@
                 </div>
               </div>
             </div>
-            <span class="dice-label">随机选词</span>
+            <span class="dice-label" data-i18n="dict.random">随机选词</span>
           </button>
         </span>
-        <button class="btn-start" id="startGameBtn" disabled>开始游戏</button>
+        <button class="btn-start" id="startGameBtn" disabled data-i18n="dict.start">开始游戏</button>
       </div>
       <div class="letter-nav" id="letterNav"></div>
     </div>
     <div class="review-banner" id="reviewBanner" style="display:none;">
       <div class="review-banner-left">
         <span style="font-size:18px;">📅</span>
-        <span>今日待复习: <strong id="reviewBannerCount">0</strong> 词</span>
+        <span><span data-i18n="dict.dueBefore">今日待复习:</span> <strong id="reviewBannerCount">0</strong> <span data-i18n="dict.dueAfter">词</span></span>
       </div>
-      <button class="btn-review-start" id="reviewStartBtn">一键复习</button>
+      <button class="btn-review-start" id="reviewStartBtn" data-i18n="dict.reviewBtn">一键复习</button>
     </div>
     <div class="dict-body" id="dictBody"></div>
   </div>
@@ -991,28 +1042,28 @@
   <!-- ═══ RESULTS SCREEN ═══ -->
   <div id="resultsScreen" class="overlay hidden">
     <div class="results-box">
-      <h2>📊 学习报告</h2>
+      <h2 data-i18n="res.title">📊 学习报告</h2>
       <p class="results-summary-text" id="rSummaryText">本轮学习了 0 个词</p>
       <div class="results-summary">
-        <div class="results-stat"><div class="num num-blue" id="rTotal">0</div><div class="label">总词数</div></div>
-        <div class="results-stat"><div class="num num-green" id="rCorrect">0</div><div class="label">一次答对</div></div>
-        <div class="results-stat"><div class="num num-red" id="rWrong">0</div><div class="label">答错过</div></div>
+        <div class="results-stat"><div class="num num-blue" id="rTotal">0</div><div class="label" data-i18n="res.total">总词数</div></div>
+        <div class="results-stat"><div class="num num-green" id="rCorrect">0</div><div class="label" data-i18n="res.correct">一次答对</div></div>
+        <div class="results-stat"><div class="num num-red" id="rWrong">0</div><div class="label" data-i18n="res.wrong">答错过</div></div>
       </div>
       <div class="results-section" id="rCorrectSection">
-        <h3 style="color:var(--green);">✅ 一次答对</h3>
+        <h3 style="color:var(--green);" data-i18n="res.correctH">✅ 一次答对</h3>
         <div class="results-word-list" id="rCorrectList"></div>
       </div>
       <div class="results-section" id="rWrongSection">
-        <h3 style="color:var(--red);">❌ 答错的词（详情）</h3>
+        <h3 style="color:var(--red);" data-i18n="res.wrongH">❌ 答错的词（详情）</h3>
         <div class="results-word-list results-word-list-detail" id="rWrongList"></div>
       </div>
       <div class="results-section">
-        <h3 style="color:var(--blue);">📖 本次学习的所有词</h3>
+        <h3 style="color:var(--blue);" data-i18n="res.allH">📖 本次学习的所有词</h3>
         <div class="results-word-list results-word-list-detail" id="rLearnedList"></div>
       </div>
       <div class="results-btns">
-        <button class="btn-sm" id="rBackDict">返回词典</button>
-        <button class="btn-start" id="rPlayAgain">再玩一轮</button>
+        <button class="btn-sm" id="rBackDict" data-i18n="res.back">返回词典</button>
+        <button class="btn-start" id="rPlayAgain" data-i18n="res.again">再玩一轮</button>
       </div>
     </div>
   </div>
@@ -1026,6 +1077,8 @@
   <script src="words_gaozhong.js"></script>
   <script src="words_kaoyan.js"></script>
   <script src="words_ielts.js"></script>
+  <script src="words_es.js"></script>
+  <script src="words_zh.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
