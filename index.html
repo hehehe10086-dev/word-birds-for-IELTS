@@ -369,8 +369,10 @@
     .cp-btn.active .cp-main { color: var(--accent); }
     .cp-sub { font-size: 11px; color: var(--text-dim); }
     @media (max-width: 520px) {
+      .course-picker { gap: 8px; }
       .cp-label { width: 100%; text-align: center; }
-      .cp-btn { min-width: 120px; }
+      .cp-btn { min-width: 0; flex: 1 1 0; max-width: 140px; padding: 8px 6px; }
+      .cp-main { font-size: 15px; }
     }
 
     /* Pinyin shown next to Chinese words */
@@ -379,6 +381,13 @@
       color: var(--accent); margin-left: 8px;
     }
     .results-word-tag .word-pinyin { color: inherit; opacity: 0.8; margin-left: 5px; }
+    /* Kanji shown after the kana for Chinese speakers learning Japanese */
+    .word-note {
+      font-size: 0.85em; font-weight: 500; color: var(--text-dim); margin-left: 8px;
+    }
+    .word-note::before { content: '（'; }
+    .word-note::after { content: '）'; }
+    .results-word-tag .word-note { color: inherit; opacity: 0.8; margin-left: 4px; }
 
     /* ── Today's learning summary (on book screen) ── */
     .today-summary {
@@ -1079,6 +1088,7 @@
   <script src="words_ielts.js"></script>
   <script src="words_es.js"></script>
   <script src="words_zh.js"></script>
+  <script src="words_ja.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
