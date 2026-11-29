@@ -61,6 +61,9 @@ const I18N = {
     'g.tip': '拖鸟→发射，击中正确答案的猪！', 'g.preview': '📚 学习预览 2秒后开始...',
     'g.birds': {RED:"🔴 红鸟",BLUE:"🔵 蓝鸟",BLACK:"⚫ 黑鸟",GREEN:"🟢 绿鸟",YELLOW:"🟡 黄鸟",ORANGE:"🟠 橙鸟",PURPLE:"🟣 紫鸟",PINK:"🩷 粉鸟",CYAN:"🩵 青鸟",TEAL:"💚 碧鸟"},
 
+    'voice.missing': '🔇 你的浏览器里没有{lang}语音，所以听不到单词发音。解决办法：用 Chrome 或 Edge 浏览器打开；或在系统设置里添加{lang}语音（Windows：设置 → 时间和语言 → 语音；Mac：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音）。',
+    'lang.en': '英语', 'lang.es': '西班牙语', 'lang.zh': '中文', 'lang.ja': '日语',
+
     'book.xiaoxue': '小学词汇', 'book.chuzhong': '初中词汇', 'book.gaozhong': '高中词汇',
     'book.kaoyan': '考研词汇', 'book.ielts': '雅思词汇',
     'book.es1': '西语入门 1', 'book.es1.sub': '问候 · 数字 · 家人 · 时间',
@@ -129,6 +132,9 @@ const I18N = {
     'g.tip': 'Drag the bird and let go. Hit the pig with the right meaning!', 'g.preview': '📚 Preview: starting in 2 s...',
     'g.birds': {RED:"🔴 Red Bird",BLUE:"🔵 Blue Bird",BLACK:"⚫ Black Bird",GREEN:"🟢 Green Bird",YELLOW:"🟡 Yellow Bird",ORANGE:"🟠 Orange Bird",PURPLE:"🟣 Purple Bird",PINK:"🩷 Pink Bird",CYAN:"🩵 Cyan Bird",TEAL:"💚 Teal Bird"},
 
+    'voice.missing': "🔇 Your browser has no {lang} voice, so words can't be read aloud. To fix it, open the game in Chrome or Edge, or add a {lang} voice in your system settings (Windows: Settings → Time & language → Speech; Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices).",
+    'lang.en': 'English', 'lang.es': 'Spanish', 'lang.zh': 'Chinese', 'lang.ja': 'Japanese',
+
     'book.xiaoxue': 'Primary School', 'book.chuzhong': 'Middle School', 'book.gaozhong': 'High School',
     'book.kaoyan': 'Grad Entrance Exam', 'book.ielts': 'IELTS',
     'book.es1': 'Spanish Basics 1', 'book.es1.sub': 'Greetings · Numbers · Family · Time',
@@ -139,22 +145,88 @@ const I18N = {
     'book.ja1': 'Japanese Basics 1', 'book.ja1.sub': 'Greetings · Numbers · Family · Time',
     'book.ja2': 'Japanese Basics 2', 'book.ja2.sub': 'Food · Things · Places · Animals',
     'book.ja3': 'Verbs & Adjectives', 'book.ja3.sub': 'Common verbs · Adjectives · Adverbs',
+    'book.enes1': 'IELTS Essentials 1', 'book.enes1.sub': 'The 500 most frequent IELTS words',
+    'book.enes2': 'IELTS Essentials 2', 'book.enes2.sub': 'The next 500 most frequent words',
+  },
+  es: {
+    'login.subtitle': 'Aprende vocabulario lanzando pájaros contra cerdos. ¿Quién dijo que estudiar no puede ser divertido?',
+    'login.ebTitle': 'Un sistema de memoria basado en la curva del olvido de Ebbinghaus',
+    'login.ebDesc': 'Ebbinghaus descubrió que olvidamos cerca del 42% de lo aprendido a los 20 minutos, el 56% después de 1 hora y alrededor del 66% después de 1 día. Word Birds te recuerda repasar cada palabra en el mejor momento, para que recuerdes más en menos tiempo.',
+    'pill.5m': '5 min', 'pill.30m': '30 min', 'pill.12h': '12 horas', 'pill.1d': '1 día',
+    'pill.3d': '3 días', 'pill.7d': '7 días', 'pill.forever': 'Largo plazo',
+    'feat.books': 'Libros de palabras', 'feat.langs': 'Inglés', 'feat.audio': 'Pronunciación',
+    'feat.curve': 'Curva del olvido', 'feat.notebook': 'Cuaderno de errores',
+    'login.placeholder': 'Elige un apodo ✏️',
+    'login.btn': '🚀 Empezar a aprender',
+    'login.footer': 'Cada usuario tiene su propio perfil de memoria<br>Acierto → sube de nivel · Error → vuelve a empezar · Avisos cuando toca repasar',
+
+    'book.title': '📚 Elige un libro',
+    'book.logout': 'Cerrar sesión',
+    'book.hint': 'Haz clic en un libro para empezar',
+    'book.count': '{total} palabras · {mastered} dominadas',
+    'course.label': 'Quiero aprender:',
+    'today.learned': 'Aprendidas hoy', 'today.correct': 'Aciertos', 'today.notebook': 'Errores',
+    'entry.stats': 'Curva de memoria', 'entry.statsDesc': 'Curva del olvido, progreso de repaso y estadísticas diarias',
+    'entry.nb': 'Cuaderno de errores', 'entry.nbDesc': 'Todas las palabras que fallaste, ordenadas para repasar',
+
+    'stats.h2': '📊 Curva de memoria', 'stats.week': 'Últimos 7 días', 'stats.curve': 'Tu curva del olvido',
+    'stats.curveNote': 'Teoría (gris) frente a tu retención real (color)', 'stats.schedule': 'Progreso de repaso',
+    'stats.weekdays': ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    'stats.levels': ['🌱 Nueva (sin aprender)', '📗 Nv1 (5 min)', '📘 Nv2 (30 min)',
+                     '📙 Nv3 (12 horas)', '📕 Nv4 (1 día)', '⭐ Nv5 (3 días)', '👑 Dominada'],
+
+    'nb.h2': '📝 Cuaderno de errores', 'nb.all': 'Todos los errores', 'nb.current': 'Este libro', 'nb.most': 'Más falladas',
+    'nb.empty': 'Todavía no tienes errores. ¡Sigue así!', 'wrongN': 'Fallos ×{n}',
+
+    'dict.title': '📖 Lista de palabras', 'dict.back': '← Libros', 'dict.search': 'Buscar palabras...',
+    'dict.fAll': 'Todas', 'dict.fChecked': 'Seleccionadas', 'dict.fWrong': 'Por mejorar', 'dict.fMastered': 'Dominadas',
+    'dict.fReview': 'Para repasar', 'dict.selAll': 'Seleccionar todo', 'dict.clear': 'Borrar',
+    'dict.random': 'Elegir al azar', 'dict.picked': '✅ Elegidas {n}', 'dict.start': 'Empezar juego',
+    'dict.dueBefore': 'Para repasar hoy:', 'dict.dueAfter': 'palabras', 'dict.reviewBtn': 'Repasar ahora',
+    'dict.stats': 'Seleccionadas {s} · Dominadas {m} · Total {t}', 'dict.empty': 'No se encontraron palabras',
+    'dict.masteredDiv': '✅ Dominadas ({n})',
+    'alert.min3': '¡Selecciona al menos 3 palabras!', 'alert.reviewMin3': 'Hay menos de 3 palabras para repasar. ¡Vuelve más tarde!',
+
+    'res.title': '📊 Informe de la sesión', 'res.summary': 'Estudiaste {n} palabras en esta ronda',
+    'res.allDone': '🎉 ¡Increíble! ¡Terminaste las {n} palabras!',
+    'res.total': 'Palabras', 'res.correct': 'Al primer intento', 'res.wrong': 'Falladas',
+    'res.correctH': '✅ Acertadas al primer intento', 'res.wrongH': '❌ Palabras falladas (detalles)', 'res.allH': '📖 Todas las palabras de esta ronda',
+    'res.back': 'Volver a la lista', 'res.again': 'Jugar otra vez', 'res.none': 'Ninguna', 'res.forever': 'Dominada',
+    'res.detail': '✗{w} · ✓{c}',
+
+    'lv.labels': ["🌱Nueva","📗Nv1","📘Nv2","📙Nv3","📕Nv4","⭐Nv5","👑Lista"],
+    'next.now': '🔔 Repasar ya', 'next.s': 'en {n} s', 'next.m': 'en {n} min', 'next.h': 'en {n} h', 'next.d': 'en {n} días',
+
+    'g.next': '⏭ Siguiente', 'g.study': '📚 Modo estudio ', 'g.end': '📊 Terminar',
+    'g.timeout': '⏰ ¡SE ACABÓ EL TIEMPO!', 'g.combo': '✅ ×{n} COMBO', 'g.tipCorrect': '✅ +{add}  Combo ×{n}',
+    'g.tipWrong': '❌ ¡Incorrecto! Esta es la respuesta...', 'g.answer': '✓ Respuesta: ',
+    'g.mastered': '✅ Dominadas {n}', 'g.masteredOf': '✅ Dominadas {n}/{t}',
+    'g.levelLine': 'Nivel {lv}  P{q}/5  Quedan: {r}', 'g.reviewNow': '  ⚡Repasar ya: {n}', 'g.reviewLater': '  🔁Repasar luego: {n}',
+    'g.tip': 'Arrastra el pájaro y suéltalo. ¡Dale al cerdo con el significado correcto!', 'g.preview': '📚 Vista previa: empieza en 2 s...',
+    'g.birds': {RED:"🔴 Pájaro rojo",BLUE:"🔵 Pájaro azul",BLACK:"⚫ Pájaro negro",GREEN:"🟢 Pájaro verde",YELLOW:"🟡 Pájaro amarillo",ORANGE:"🟠 Pájaro naranja",PURPLE:"🟣 Pájaro morado",PINK:"🩷 Pájaro rosa",CYAN:"🩵 Pájaro cian",TEAL:"💚 Pájaro turquesa"},
+
+    'voice.missing': '🔇 Tu navegador no tiene una voz en {lang}, así que no se puede escuchar la pronunciación. Solución: abre el juego en Chrome o Edge, o añade una voz en {lang} en la configuración del sistema (Windows: Configuración → Hora e idioma → Voz; Mac: Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces).',
+    'lang.en': 'inglés', 'lang.es': 'español', 'lang.zh': 'chino', 'lang.ja': 'japonés',
+
+    'book.enes1': 'IELTS esencial 1', 'book.enes1.sub': 'Las 500 palabras más frecuentes del IELTS',
+    'book.enes2': 'IELTS esencial 2', 'book.enes2.sub': 'Las siguientes 500 más frecuentes',
   }
 };
 
 function detectLang() {
   try {
     const saved = localStorage.getItem('wb_ui_lang');
-    if (saved === 'zh' || saved === 'en') return saved;
+    if (saved === 'zh' || saved === 'en' || saved === 'es') return saved;
   } catch(e) {}
   const nav = (navigator.language || 'zh').toLowerCase();
-  return nav.startsWith('zh') ? 'zh' : 'en';
+  return nav.startsWith('zh') ? 'zh' : nav.startsWith('es') ? 'es' : 'en';
 }
 let uiLang = detectLang();
 
 // t('key', {n: 3}) → translated text with {placeholders} filled in
 function t(key, vars) {
   let s = (I18N[uiLang] || I18N.zh)[key];
+  if (s === undefined) s = I18N.en[key];
   if (s === undefined) s = I18N.zh[key];
   if (s === undefined) return key;
   if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? vars[k] : m);
@@ -163,7 +235,7 @@ function t(key, vars) {
 
 // Fill every element marked with data-i18n / data-i18n-html / data-i18n-ph / data-i18n-title
 function applyStaticI18n() {
-  document.documentElement.lang = uiLang === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = uiLang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
@@ -188,6 +260,8 @@ const BOOK_DEFS = {
   ja1:      { varName: 'WORDS_JA_1',     theme: 'purple', emoji: '🌸' },
   ja2:      { varName: 'WORDS_JA_2',     theme: 'blue',   emoji: '🍣' },
   ja3:      { varName: 'WORDS_JA_3',     theme: 'green',  emoji: '🏯' },
+  enes1:    { varName: 'WORDS_EN_ES_1',  theme: 'purple', emoji: '🌍' },
+  enes2:    { varName: 'WORDS_EN_ES_2',  theme: 'blue',   emoji: '🎓' },
 };
 
 // native = the language you already speak (meanings are shown in it)
@@ -200,8 +274,9 @@ const COURSES = {
   'en-zh': { native: 'en', target: 'zh', books: ['hsk1','zhdaily'],  name: 'Chinese', sub: '中文 · Mandarin' },
   'zh-ja': { native: 'zh', target: 'ja', books: ['ja1','ja2','ja3'], name: '日语', sub: '日本語' },
   'en-ja': { native: 'en', target: 'ja', books: ['ja1','ja2','ja3'], name: 'Japanese', sub: '日本語' },
+  'es-en': { native: 'es', target: 'en', books: ['enes1','enes2'],  name: 'Inglés', sub: 'English' },
 };
-const COURSES_BY_UI = { zh: ['zh-en', 'zh-es', 'zh-ja'], en: ['en-es', 'en-zh', 'en-ja'] };
+const COURSES_BY_UI = { zh: ['zh-en', 'zh-es', 'zh-ja'], en: ['en-es', 'en-zh', 'en-ja'], es: ['es-en'] };
 
 function stripAccents(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
@@ -244,7 +319,7 @@ function buildCourseBooks(courseKey) {
     const def = BOOK_DEFS[bk];
     const raw = window[def.varName] || [];
     let words;
-    if (c.target === 'en') {
+    if (c.target === 'en' && c.native === 'zh') {
       // Original English books: { word, meaning } — kept exactly as before
       words = raw.slice().sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
     } else {
@@ -1080,6 +1155,7 @@ const DictUI = {
     this.updateFilterBtns();
     this.buildLetterNav();
     this.rebuild();
+    updateVoiceWarning();
   },
 
   updateFilterBtns() {
@@ -1494,9 +1570,34 @@ function speakEnglish(word) {
   } catch(e) { console.warn("TTS error:", e); }
 }
 
+// ── Does this device have a voice for the language being learned? ──
+// Pronunciation uses the voices built into the browser / operating system. If there is no voice
+// for the target language (e.g. no Japanese voice), nothing can be heard, so we tell the user why.
+let voicesReady = false;   // the voice list loads asynchronously in some browsers
+function hasVoiceFor(lang) {
+  try {
+    return window.speechSynthesis.getVoices()
+      .some(v => (v.lang || '').replace('_', '-').toLowerCase().startsWith(lang));
+  } catch(e) { return false; }
+}
+function updateVoiceWarning() {
+  const el = document.getElementById('voiceWarning');
+  if (!el) return;
+  const target = COURSES[currentCourse].target;
+  const missing = !window.speechSynthesis || (voicesReady && !hasVoiceFor(target));
+  el.style.display = missing ? 'block' : 'none';
+  if (missing) el.textContent = t('voice.missing', { lang: t('lang.' + target) });
+}
+
 if (window.speechSynthesis) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  if (window.speechSynthesis.getVoices().length > 0) voicesReady = true;
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+    voicesReady = true;
+    updateVoiceWarning();
+  };
+  // If the list is still empty after a while, the browser really has no voices
+  setTimeout(() => { voicesReady = true; updateVoiceWarning(); }, 2000);
 }
 
 

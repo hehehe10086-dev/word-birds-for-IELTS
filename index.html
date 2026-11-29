@@ -385,6 +385,12 @@
     .word-note {
       font-size: 0.85em; font-weight: 500; color: var(--text-dim); margin-left: 8px;
     }
+    /* Shown on the word list when the device has no voice for the language being learned */
+    .voice-warning {
+      flex-shrink: 0; padding: 8px 16px;
+      background: rgba(239,68,68,0.12); border-bottom: 1px solid rgba(239,68,68,0.35);
+      color: #fca5a5; font-size: 12px; line-height: 1.6;
+    }
     .word-note::before { content: '（'; }
     .word-note::after { content: '）'; }
     .results-word-tag .word-note { color: inherit; opacity: 0.8; margin-left: 4px; }
@@ -537,7 +543,7 @@
     /* ══════════════════════════════════════════════ */
     /*  DICTIONARY SCREEN                           */
     /* ══════════════════════════════════════════════ */
-    #dictScreen { flex-direction: column; padding: 0; }
+    #dictScreen { flex-direction: column; padding: 0; align-items: stretch; }
     .dict-header {
       width: 100%; padding: 10px 16px;
       background: var(--bg-card);
@@ -845,6 +851,7 @@
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" data-lang="zh">中文</button>
           <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
         </div>
       </div>
       <div class="login-birds">🐦 🐤 🐥</div>
@@ -896,6 +903,7 @@
           <div class="lang-toggle" role="group" aria-label="Language">
             <button type="button" data-lang="zh">中文</button>
             <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
           </div>
           <button class="btn-icon" id="logoutBtn2" title="退出" data-i18n-title="book.logout"><span>🚪</span></button>
         </div>
@@ -1045,6 +1053,7 @@
       </div>
       <button class="btn-review-start" id="reviewStartBtn" data-i18n="dict.reviewBtn">一键复习</button>
     </div>
+    <div class="voice-warning" id="voiceWarning" style="display:none;"></div>
     <div class="dict-body" id="dictBody"></div>
   </div>
 
@@ -1089,6 +1098,7 @@
   <script src="words_es.js"></script>
   <script src="words_zh.js"></script>
   <script src="words_ja.js"></script>
+  <script src="words_en_es.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
