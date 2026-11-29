@@ -10,7 +10,7 @@ const I18N = {
     'login.ebDesc': '艾宾浩斯研究发现：新学内容在 20 分钟后遗忘 42%，1 小时后 56%，1 天后约 66%。本系统根据遗忘规律，在最佳复习时间点自动提醒你复习，用最少时间实现最强记忆！',
     'pill.5m': '5分钟', 'pill.30m': '30分钟', 'pill.12h': '12小时', 'pill.1d': '1天',
     'pill.3d': '3天', 'pill.7d': '7天', 'pill.forever': '永久记忆',
-    'feat.books': '多套词书', 'feat.langs': '英语 · 西班牙语', 'feat.audio': '单词发音',
+    'feat.books': '多套词书', 'feat.langs': '英语 · 西班牙语 · 日语', 'feat.audio': '单词发音',
     'feat.curve': '遗忘曲线', 'feat.notebook': '错词本',
     'login.placeholder': '给自己取个名字吧 ✏️',
     'login.btn': '🚀 开始学习',
@@ -61,6 +61,9 @@ const I18N = {
     'g.tip': '拖鸟→发射，击中正确答案的猪！', 'g.preview': '📚 学习预览 2秒后开始...',
     'g.birds': {RED:"🔴 红鸟",BLUE:"🔵 蓝鸟",BLACK:"⚫ 黑鸟",GREEN:"🟢 绿鸟",YELLOW:"🟡 黄鸟",ORANGE:"🟠 橙鸟",PURPLE:"🟣 紫鸟",PINK:"🩷 粉鸟",CYAN:"🩵 青鸟",TEAL:"💚 碧鸟"},
 
+    'voice.missing': '🔇 你的浏览器里没有{lang}语音，所以听不到单词发音。解决办法：用 Chrome 或 Edge 浏览器打开；或在系统设置里添加{lang}语音（Windows：设置 → 时间和语言 → 语音；Mac：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音）。',
+    'lang.en': '英语', 'lang.es': '西班牙语', 'lang.zh': '中文', 'lang.ja': '日语',
+
     'book.xiaoxue': '小学词汇', 'book.chuzhong': '初中词汇', 'book.gaozhong': '高中词汇',
     'book.kaoyan': '考研词汇', 'book.ielts': '雅思词汇',
     'book.es1': '西语入门 1', 'book.es1.sub': '问候 · 数字 · 家人 · 时间',
@@ -68,6 +71,9 @@ const I18N = {
     'book.es3': '动词与形容词', 'book.es3.sub': '常用动词 · 形容词 · 疑问词',
     'book.hsk1': 'HSK 1 核心词', 'book.hsk1.sub': '最基础的 150 个汉语词',
     'book.zhdaily': '日常汉语', 'book.zhdaily.sub': '颜色 · 家人 · 食物 · 出行',
+    'book.ja1': '日语入门 1', 'book.ja1.sub': '问候 · 数字 · 家人 · 时间',
+    'book.ja2': '日语入门 2', 'book.ja2.sub': '食物 · 物品 · 地点 · 动物',
+    'book.ja3': '动词与形容词', 'book.ja3.sub': '常用动词 · 形容词 · 副词',
   },
   en: {
     'login.subtitle': "Learn vocabulary by slingshotting birds at pigs. Who says studying can't be fun?",
@@ -75,7 +81,7 @@ const I18N = {
     'login.ebDesc': 'Ebbinghaus found that people forget about 42% of new material after 20 minutes, 56% after 1 hour, and about 66% after 1 day. Word Birds reminds you to review each word at the best moment, so you remember more in less time.',
     'pill.5m': '5 min', 'pill.30m': '30 min', 'pill.12h': '12 hours', 'pill.1d': '1 day',
     'pill.3d': '3 days', 'pill.7d': '7 days', 'pill.forever': 'Long-term',
-    'feat.books': 'Word books', 'feat.langs': 'Spanish · Chinese', 'feat.audio': 'Pronunciation',
+    'feat.books': 'Word books', 'feat.langs': 'Spanish · Chinese · Japanese', 'feat.audio': 'Pronunciation',
     'feat.curve': 'Forgetting curve', 'feat.notebook': 'Mistake notebook',
     'login.placeholder': 'Pick a nickname ✏️',
     'login.btn': '🚀 Start Learning',
@@ -126,6 +132,9 @@ const I18N = {
     'g.tip': 'Drag the bird and let go. Hit the pig with the right meaning!', 'g.preview': '📚 Preview: starting in 2 s...',
     'g.birds': {RED:"🔴 Red Bird",BLUE:"🔵 Blue Bird",BLACK:"⚫ Black Bird",GREEN:"🟢 Green Bird",YELLOW:"🟡 Yellow Bird",ORANGE:"🟠 Orange Bird",PURPLE:"🟣 Purple Bird",PINK:"🩷 Pink Bird",CYAN:"🩵 Cyan Bird",TEAL:"💚 Teal Bird"},
 
+    'voice.missing': "🔇 Your browser has no {lang} voice, so words can't be read aloud. To fix it, open the game in Chrome or Edge, or add a {lang} voice in your system settings (Windows: Settings → Time & language → Speech; Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices).",
+    'lang.en': 'English', 'lang.es': 'Spanish', 'lang.zh': 'Chinese', 'lang.ja': 'Japanese',
+
     'book.xiaoxue': 'Primary School', 'book.chuzhong': 'Middle School', 'book.gaozhong': 'High School',
     'book.kaoyan': 'Grad Entrance Exam', 'book.ielts': 'IELTS',
     'book.es1': 'Spanish Basics 1', 'book.es1.sub': 'Greetings · Numbers · Family · Time',
@@ -133,22 +142,91 @@ const I18N = {
     'book.es3': 'Verbs & Adjectives', 'book.es3.sub': 'Common verbs · Adjectives · Questions',
     'book.hsk1': 'HSK 1 Core', 'book.hsk1.sub': 'The 150 most basic Chinese words',
     'book.zhdaily': 'Everyday Chinese', 'book.zhdaily.sub': 'Colors · Family · Food · Travel',
+    'book.ja1': 'Japanese Basics 1', 'book.ja1.sub': 'Greetings · Numbers · Family · Time',
+    'book.ja2': 'Japanese Basics 2', 'book.ja2.sub': 'Food · Things · Places · Animals',
+    'book.ja3': 'Verbs & Adjectives', 'book.ja3.sub': 'Common verbs · Adjectives · Adverbs',
+    'book.enes1': 'IELTS Essentials 1', 'book.enes1.sub': 'The 500 most frequent IELTS words',
+    'book.enes2': 'IELTS Essentials 2', 'book.enes2.sub': 'The next 500 most frequent words',
+  },
+  es: {
+    'login.subtitle': 'Aprende vocabulario lanzando pájaros contra cerdos. ¿Quién dijo que estudiar no puede ser divertido?',
+    'login.ebTitle': 'Un sistema de memoria basado en la curva del olvido de Ebbinghaus',
+    'login.ebDesc': 'Ebbinghaus descubrió que olvidamos cerca del 42% de lo aprendido a los 20 minutos, el 56% después de 1 hora y alrededor del 66% después de 1 día. Word Birds te recuerda repasar cada palabra en el mejor momento, para que recuerdes más en menos tiempo.',
+    'pill.5m': '5 min', 'pill.30m': '30 min', 'pill.12h': '12 horas', 'pill.1d': '1 día',
+    'pill.3d': '3 días', 'pill.7d': '7 días', 'pill.forever': 'Largo plazo',
+    'feat.books': 'Libros de palabras', 'feat.langs': 'Inglés', 'feat.audio': 'Pronunciación',
+    'feat.curve': 'Curva del olvido', 'feat.notebook': 'Cuaderno de errores',
+    'login.placeholder': 'Elige un apodo ✏️',
+    'login.btn': '🚀 Empezar a aprender',
+    'login.footer': 'Cada usuario tiene su propio perfil de memoria<br>Acierto → sube de nivel · Error → vuelve a empezar · Avisos cuando toca repasar',
+
+    'book.title': '📚 Elige un libro',
+    'book.logout': 'Cerrar sesión',
+    'book.hint': 'Haz clic en un libro para empezar',
+    'book.count': '{total} palabras · {mastered} dominadas',
+    'course.label': 'Quiero aprender:',
+    'today.learned': 'Aprendidas hoy', 'today.correct': 'Aciertos', 'today.notebook': 'Errores',
+    'entry.stats': 'Curva de memoria', 'entry.statsDesc': 'Curva del olvido, progreso de repaso y estadísticas diarias',
+    'entry.nb': 'Cuaderno de errores', 'entry.nbDesc': 'Todas las palabras que fallaste, ordenadas para repasar',
+
+    'stats.h2': '📊 Curva de memoria', 'stats.week': 'Últimos 7 días', 'stats.curve': 'Tu curva del olvido',
+    'stats.curveNote': 'Teoría (gris) frente a tu retención real (color)', 'stats.schedule': 'Progreso de repaso',
+    'stats.weekdays': ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    'stats.levels': ['🌱 Nueva (sin aprender)', '📗 Nv1 (5 min)', '📘 Nv2 (30 min)',
+                     '📙 Nv3 (12 horas)', '📕 Nv4 (1 día)', '⭐ Nv5 (3 días)', '👑 Dominada'],
+
+    'nb.h2': '📝 Cuaderno de errores', 'nb.all': 'Todos los errores', 'nb.current': 'Este libro', 'nb.most': 'Más falladas',
+    'nb.empty': 'Todavía no tienes errores. ¡Sigue así!', 'wrongN': 'Fallos ×{n}',
+
+    'dict.title': '📖 Lista de palabras', 'dict.back': '← Libros', 'dict.search': 'Buscar palabras...',
+    'dict.fAll': 'Todas', 'dict.fChecked': 'Seleccionadas', 'dict.fWrong': 'Por mejorar', 'dict.fMastered': 'Dominadas',
+    'dict.fReview': 'Para repasar', 'dict.selAll': 'Seleccionar todo', 'dict.clear': 'Borrar',
+    'dict.random': 'Elegir al azar', 'dict.picked': '✅ Elegidas {n}', 'dict.start': 'Empezar juego',
+    'dict.dueBefore': 'Para repasar hoy:', 'dict.dueAfter': 'palabras', 'dict.reviewBtn': 'Repasar ahora',
+    'dict.stats': 'Seleccionadas {s} · Dominadas {m} · Total {t}', 'dict.empty': 'No se encontraron palabras',
+    'dict.masteredDiv': '✅ Dominadas ({n})',
+    'alert.min3': '¡Selecciona al menos 3 palabras!', 'alert.reviewMin3': 'Hay menos de 3 palabras para repasar. ¡Vuelve más tarde!',
+
+    'res.title': '📊 Informe de la sesión', 'res.summary': 'Estudiaste {n} palabras en esta ronda',
+    'res.allDone': '🎉 ¡Increíble! ¡Terminaste las {n} palabras!',
+    'res.total': 'Palabras', 'res.correct': 'Al primer intento', 'res.wrong': 'Falladas',
+    'res.correctH': '✅ Acertadas al primer intento', 'res.wrongH': '❌ Palabras falladas (detalles)', 'res.allH': '📖 Todas las palabras de esta ronda',
+    'res.back': 'Volver a la lista', 'res.again': 'Jugar otra vez', 'res.none': 'Ninguna', 'res.forever': 'Dominada',
+    'res.detail': '✗{w} · ✓{c}',
+
+    'lv.labels': ["🌱Nueva","📗Nv1","📘Nv2","📙Nv3","📕Nv4","⭐Nv5","👑Lista"],
+    'next.now': '🔔 Repasar ya', 'next.s': 'en {n} s', 'next.m': 'en {n} min', 'next.h': 'en {n} h', 'next.d': 'en {n} días',
+
+    'g.next': '⏭ Siguiente', 'g.study': '📚 Modo estudio ', 'g.end': '📊 Terminar',
+    'g.timeout': '⏰ ¡SE ACABÓ EL TIEMPO!', 'g.combo': '✅ ×{n} COMBO', 'g.tipCorrect': '✅ +{add}  Combo ×{n}',
+    'g.tipWrong': '❌ ¡Incorrecto! Esta es la respuesta...', 'g.answer': '✓ Respuesta: ',
+    'g.mastered': '✅ Dominadas {n}', 'g.masteredOf': '✅ Dominadas {n}/{t}',
+    'g.levelLine': 'Nivel {lv}  P{q}/5  Quedan: {r}', 'g.reviewNow': '  ⚡Repasar ya: {n}', 'g.reviewLater': '  🔁Repasar luego: {n}',
+    'g.tip': 'Arrastra el pájaro y suéltalo. ¡Dale al cerdo con el significado correcto!', 'g.preview': '📚 Vista previa: empieza en 2 s...',
+    'g.birds': {RED:"🔴 Pájaro rojo",BLUE:"🔵 Pájaro azul",BLACK:"⚫ Pájaro negro",GREEN:"🟢 Pájaro verde",YELLOW:"🟡 Pájaro amarillo",ORANGE:"🟠 Pájaro naranja",PURPLE:"🟣 Pájaro morado",PINK:"🩷 Pájaro rosa",CYAN:"🩵 Pájaro cian",TEAL:"💚 Pájaro turquesa"},
+
+    'voice.missing': '🔇 Tu navegador no tiene una voz en {lang}, así que no se puede escuchar la pronunciación. Solución: abre el juego en Chrome o Edge, o añade una voz en {lang} en la configuración del sistema (Windows: Configuración → Hora e idioma → Voz; Mac: Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces).',
+    'lang.en': 'inglés', 'lang.es': 'español', 'lang.zh': 'chino', 'lang.ja': 'japonés',
+
+    'book.enes1': 'IELTS esencial 1', 'book.enes1.sub': 'Las 500 palabras más frecuentes del IELTS',
+    'book.enes2': 'IELTS esencial 2', 'book.enes2.sub': 'Las siguientes 500 más frecuentes',
   }
 };
 
 function detectLang() {
   try {
     const saved = localStorage.getItem('wb_ui_lang');
-    if (saved === 'zh' || saved === 'en') return saved;
+    if (saved === 'zh' || saved === 'en' || saved === 'es') return saved;
   } catch(e) {}
   const nav = (navigator.language || 'zh').toLowerCase();
-  return nav.startsWith('zh') ? 'zh' : 'en';
+  return nav.startsWith('zh') ? 'zh' : nav.startsWith('es') ? 'es' : 'en';
 }
 let uiLang = detectLang();
 
 // t('key', {n: 3}) → translated text with {placeholders} filled in
 function t(key, vars) {
   let s = (I18N[uiLang] || I18N.zh)[key];
+  if (s === undefined) s = I18N.en[key];
   if (s === undefined) s = I18N.zh[key];
   if (s === undefined) return key;
   if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? vars[k] : m);
@@ -157,7 +235,7 @@ function t(key, vars) {
 
 // Fill every element marked with data-i18n / data-i18n-html / data-i18n-ph / data-i18n-title
 function applyStaticI18n() {
-  document.documentElement.lang = uiLang === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = uiLang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
@@ -179,6 +257,11 @@ const BOOK_DEFS = {
   es3:      { varName: 'WORDS_ES_3',     theme: 'red',    emoji: '🏃' },
   hsk1:     { varName: 'WORDS_ZH_HSK1',  theme: 'red',    emoji: '🏮' },
   zhdaily:  { varName: 'WORDS_ZH_DAILY', theme: 'blue',   emoji: '🥟' },
+  ja1:      { varName: 'WORDS_JA_1',     theme: 'purple', emoji: '🌸' },
+  ja2:      { varName: 'WORDS_JA_2',     theme: 'blue',   emoji: '🍣' },
+  ja3:      { varName: 'WORDS_JA_3',     theme: 'green',  emoji: '🏯' },
+  enes1:    { varName: 'WORDS_EN_ES_1',  theme: 'purple', emoji: '🌍' },
+  enes2:    { varName: 'WORDS_EN_ES_2',  theme: 'blue',   emoji: '🎓' },
 };
 
 // native = the language you already speak (meanings are shown in it)
@@ -189,16 +272,44 @@ const COURSES = {
   'zh-es': { native: 'zh', target: 'es', books: ['es1','es2','es3'], name: '西班牙语', sub: 'Español' },
   'en-es': { native: 'en', target: 'es', books: ['es1','es2','es3'], name: 'Spanish', sub: 'Español' },
   'en-zh': { native: 'en', target: 'zh', books: ['hsk1','zhdaily'],  name: 'Chinese', sub: '中文 · Mandarin' },
+  'zh-ja': { native: 'zh', target: 'ja', books: ['ja1','ja2','ja3'], name: '日语', sub: '日本語' },
+  'en-ja': { native: 'en', target: 'ja', books: ['ja1','ja2','ja3'], name: 'Japanese', sub: '日本語' },
+  'es-en': { native: 'es', target: 'en', books: ['enes1','enes2'],  name: 'Inglés', sub: 'English' },
 };
-const COURSES_BY_UI = { zh: ['zh-en', 'zh-es'], en: ['en-es', 'en-zh'] };
+const COURSES_BY_UI = { zh: ['zh-en', 'zh-es', 'zh-ja'], en: ['en-es', 'en-zh', 'en-ja'], es: ['es-en'] };
 
 function stripAccents(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
-// Sort / group key: Spanish ignores the article and accents, Chinese uses pinyin
+// Sort / group key: Spanish ignores the article and accents, Chinese uses pinyin, Japanese uses romaji
 function sortKeyFor(target, w) {
   if (target === 'es') return stripAccents(w.word.toLowerCase().replace(/^(el|la|los|las)\s+/, ''));
   if (target === 'zh') return stripAccents((w.pinyin || '').toLowerCase()).replace(/[^a-z]/g, '');
+  if (target === 'ja') return stripAccents((w.romaji || '').toLowerCase()).replace(/[^a-z]/g, '');
   return w.word.toLowerCase();
+}
+
+// Turn one raw entry into the { word, meaning, reading?, note?, speak? } object the game uses.
+//   reading = shown next to the word everywhere (pinyin / kana · romaji)
+//   note    = shown in lists and after answering, but NOT in the question (kanji for Chinese speakers)
+//   speak   = text for text-to-speech (Japanese is spoken from kana, so 一 is read "いち")
+function makeWord(c, r) {
+  const o = { word: r.word, meaning: r[c.native] || '' };
+  if (c.target === 'zh') {
+    o.reading = r.pinyin;
+  } else if (c.target === 'ja') {
+    o.speak = r.kana;
+    if (c.native === 'zh') {
+      // Chinese speakers can already read most kanji, so the question shows the kana instead
+      o.word = r.kana;
+      o.reading = r.romaji;
+      if (r.word !== r.kana) o.note = r.word;
+    } else {
+      o.reading = r.word !== r.kana ? `${r.kana} · ${r.romaji}` : r.romaji;
+    }
+  }
+  o._sort = sortKeyFor(c.target, r);
+  o._search = stripAccents((r.word + (r.pinyin || '') + (r.kana || '') + (r.romaji || '')).toLowerCase()).replace(/[\s']+/g, '');
+  return o;
 }
 
 function buildCourseBooks(courseKey) {
@@ -208,17 +319,11 @@ function buildCourseBooks(courseKey) {
     const def = BOOK_DEFS[bk];
     const raw = window[def.varName] || [];
     let words;
-    if (c.target === 'en') {
+    if (c.target === 'en' && c.native === 'zh') {
       // Original English books: { word, meaning } — kept exactly as before
       words = raw.slice().sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
     } else {
-      words = raw.map(r => {
-        const o = { word: r.word, meaning: r[c.native] || '' };
-        if (r.pinyin) o.pinyin = r.pinyin;
-        o._sort = sortKeyFor(c.target, r);
-        o._search = stripAccents((r.word + (r.pinyin || '')).toLowerCase()).replace(/\s+/g, '');
-        return o;
-      }).sort((a, b) => a._sort.localeCompare(b._sort));
+      words = raw.map(r => makeWord(c, r)).sort((a, b) => a._sort.localeCompare(b._sort));
     }
     books[bk] = { words, varName: def.varName };
   });
@@ -256,13 +361,20 @@ function savedCourseFor(lang) {
   try { return localStorage.getItem('wb_course_' + lang); } catch(e) { return null; }
 }
 
-// "你好" → "你好  nǐ hǎo" (only for Chinese words that have pinyin)
-function pinyinOf(word) { return WORD_INDEX[word]?.pinyin || ''; }
-function displayWord(word) { const py = pinyinOf(word); return py ? `${word}  ${py}` : word; }
-function wordHTML(word) {
-  const py = pinyinOf(word);
-  return py ? `${word}<span class="word-pinyin">${py}</span>` : word;
+// "你好" → "你好  nǐ hǎo", "猫" → "猫  ねこ · neko" (words without a reading stay as they are)
+function readingOf(word) { return WORD_INDEX[word]?.reading || ''; }
+function noteOf(word) { return WORD_INDEX[word]?.note || ''; }
+// In the question: word + reading (no note, so the kanji doesn't give the answer away)
+function displayWord(word) { const r = readingOf(word); return r ? `${word}  ${r}` : word; }
+// After answering: also show the note, e.g. "いぬ  inu  （犬）"
+function revealWord(word) { const n = noteOf(word); return displayWord(word) + (n ? `  （${n}）` : ''); }
+function wordObjHTML(w) {
+  if (!w) return '';
+  return w.word +
+    (w.reading ? `<span class="word-pinyin">${w.reading}</span>` : '') +
+    (w.note ? `<span class="word-note">${w.note}</span>` : '');
 }
+function wordHTML(word) { return WORD_INDEX[word] ? wordObjHTML(WORD_INDEX[word]) : word; }
 
 // ══════════════════════════════════════════════════════════
 //  EBBINGHAUS REVIEW INTERVALS (milliseconds)
@@ -1043,6 +1155,7 @@ const DictUI = {
     this.updateFilterBtns();
     this.buildLetterNav();
     this.rebuild();
+    updateVoiceWarning();
   },
 
   updateFilterBtns() {
@@ -1218,7 +1331,7 @@ const DictUI = {
     return `<div class="word-row${checkedClass}${masteredClass}${dueClass}" data-word="${w.word}" style="height:${this.ROW_H}px;">
       <div class="word-check">${w._selected ? "✓" : ""}</div>
       <div class="word-info">
-        <div class="word-en">${w.pinyin ? `${w.word}<span class="word-pinyin">${w.pinyin}</span>` : w.word}</div>
+        <div class="word-en">${wordObjHTML(w)}</div>
         <div class="word-cn">${w.meaning}</div>
         ${barHTML}
       </div>
@@ -1403,12 +1516,14 @@ function beep(scene, freq=880, dur=0.08, type="sine", vol=0.05) {
 const SPEECH_LANGS = {
   es: [['es-ES'], ['es-MX', 'es-US', 'es-419']],
   zh: [['zh-CN', 'zh-Hans-CN', 'cmn-Hans-CN']],
+  ja: [['ja-JP']],
 };
 
 function speakWord(word) {
   const target = COURSES[currentCourse].target;
   if (target === 'en') return speakEnglish(word);
   if (!window.speechSynthesis) return;
+  word = WORD_INDEX[word]?.speak || word;
   try {
     window.speechSynthesis.cancel();
     const voices = window.speechSynthesis.getVoices();
@@ -1455,9 +1570,34 @@ function speakEnglish(word) {
   } catch(e) { console.warn("TTS error:", e); }
 }
 
+// ── Does this device have a voice for the language being learned? ──
+// Pronunciation uses the voices built into the browser / operating system. If there is no voice
+// for the target language (e.g. no Japanese voice), nothing can be heard, so we tell the user why.
+let voicesReady = false;   // the voice list loads asynchronously in some browsers
+function hasVoiceFor(lang) {
+  try {
+    return window.speechSynthesis.getVoices()
+      .some(v => (v.lang || '').replace('_', '-').toLowerCase().startsWith(lang));
+  } catch(e) { return false; }
+}
+function updateVoiceWarning() {
+  const el = document.getElementById('voiceWarning');
+  if (!el) return;
+  const target = COURSES[currentCourse].target;
+  const missing = !window.speechSynthesis || (voicesReady && !hasVoiceFor(target));
+  el.style.display = missing ? 'block' : 'none';
+  if (missing) el.textContent = t('voice.missing', { lang: t('lang.' + target) });
+}
+
 if (window.speechSynthesis) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  if (window.speechSynthesis.getVoices().length > 0) voicesReady = true;
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+    voicesReady = true;
+    updateVoiceWarning();
+  };
+  // If the list is still empty after a while, the browser really has no voices
+  setTimeout(() => { voicesReady = true; updateVoiceWarning(); }, 2000);
 }
 
 
@@ -1886,7 +2026,7 @@ class GameScene extends Phaser.Scene {
   }
 
   showReveal(word,meaning) {
-    this.revealLine1.setText(t('g.answer')+displayWord(word));
+    this.revealLine1.setText(t('g.answer')+revealWord(word));
     this.revealLine2.setText(meaning.length>60?meaning.slice(0,60)+"…":meaning);
     this.tweens.add({targets:[this.revealBg,this.revealLine1,this.revealLine2],alpha:1,duration:200});
     this.time.delayedCall(2100,()=>{
@@ -1905,6 +2045,15 @@ class GameScene extends Phaser.Scene {
     else if(this.streak>=5)this.streakText.setText("🔥 ×"+this.streak).setColor("#ef4444");
     else if(this.streak>=2)this.streakText.setText("⚡ ×"+this.streak).setColor("#f59e0b");
     else this.streakText.setText("");
+  }
+
+  // Shrink the big word text if it is too long, so it never runs into the "mastered" counter in the middle
+  setWordText(txt) {
+    this.wordText.setFontSize(32).setText(txt);
+    const maxW = W/2 - 110;
+    if (this.wordText.width > maxW) {
+      this.wordText.setFontSize(Math.max(16, Math.floor(32 * maxW / this.wordText.width)));
+    }
   }
 
   finishRoundAndNext() { this.bandGfx.clear(); this.trajGfx.clear(); this.newRound(); }
@@ -1939,18 +2088,18 @@ class GameScene extends Phaser.Scene {
     speakWord(this.q.correct.word);
     if(this.studyMode){
       this.studyPreviewing=true;
-      this.wordText.setText("📖 "+displayWord(this.q.correct.word)+"  →  "+this.q.correct.meaning);
+      this.setWordText("📖 "+displayWord(this.q.correct.word)+"  →  "+this.q.correct.meaning);
       this.tipText.setText(t('g.preview'));
       this.resetBird();
       this.time.delayedCall(2000,()=>{
         if(!this.studyPreviewing)return;
         this.studyPreviewing=false;
-        this.wordText.setText("WORD: "+displayWord(this.q.correct.word));
+        this.setWordText("WORD: "+displayWord(this.q.correct.word));
         this.tipText.setText(t('g.tip'));
         this.spawnPigs(); this.startTimer();
       });
     } else {
-      this.wordText.setText("WORD: "+displayWord(this.q.correct.word));
+      this.setWordText("WORD: "+displayWord(this.q.correct.word));
       this.spawnPigs(); this.resetBird(); this.startTimer();
     }
   }
